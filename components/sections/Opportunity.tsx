@@ -7,9 +7,9 @@ import {
 } from "@/lib/animations";
 import { opportunityValueProps } from "@/lib/facilityData";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { Target, MapPin, TrendingUp } from "lucide-react";
+import { Target, Layers, TrendingUp } from "lucide-react";
 
-const iconMap = { Target, MapPin, TrendingUp };
+const iconMap = { Target, Layers, TrendingUp };
 
 export default function Opportunity() {
   return (

@@ -77,7 +77,7 @@ export async function GET() {
             }}
           >
             The fastest-growing racket sport in the world, arriving in
-            Maine&apos;s most exciting new community.
+            Maine&apos;s largest city.
           </div>
 
           {/* CTA badge */}

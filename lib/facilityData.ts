@@ -34,28 +34,28 @@ export const padelCopy = {
 export const facilitySpecs = [
   {
     icon: "LayoutGrid" as const,
-    title: "4 Indoor + 2 Outdoor Courts",
-    description: "Climate-controlled indoor & covered outdoor play",
+    title: "Phase 1: Outdoor Court",
+    description: "One temporary court on pedestals, no concrete. Planned for April 1, 2027.",
   },
   {
-    icon: "ShoppingBag" as const,
-    title: "Pro Shop",
-    description: "Premium racket brands, apparel",
+    icon: "Warehouse" as const,
+    title: "Phase 2: Three Indoor Courts",
+    description: "A warehouse-style building with three courts and men's and women's locker rooms",
   },
   {
-    icon: "Wine" as const,
-    title: "Bar & Restaurant",
-    description: "Social hub for members and guests",
+    icon: "Coffee" as const,
+    title: "Coffee Shop & Bar",
+    description: "Front desk, coffee shop and bar, opening with Phase 2",
   },
   {
-    icon: "GraduationCap" as const,
-    title: "Training Academy",
-    description: "Clinics, private lessons, junior programs",
+    icon: "UtensilsCrossed" as const,
+    title: "Phase 3: Restaurant & Lounge",
+    description: "Restaurant, lounge and terrace at the back of the building",
   },
   {
     icon: "Trophy" as const,
-    title: "Event Space",
-    description: "Tournaments, corporate events, private parties",
+    title: "Stadium Court",
+    description: "A covered outdoor mini stadium court, part of Phase 3",
   },
   {
     icon: "Crown" as const,
@@ -82,9 +82,9 @@ export const opportunityValueProps = [
     description: "Zero padel competition in Maine or northern New England",
   },
   {
-    icon: "MapPin" as const,
-    title: "Premium Real Estate",
-    description: "Anchor tenant in the region's highest-traffic development",
+    icon: "Layers" as const,
+    title: "Phased Build",
+    description: "Starting with one temporary court, then a three-court club, then the full venue",
   },
   {
     icon: "TrendingUp" as const,
@@ -169,9 +169,9 @@ export const competitiveLandscape = [
   {
     facility: "Maine Padel Club",
     location: "Portland, ME",
-    courts: 6,
+    courts: "1, then 3",
     distance: "—",
-    opened: "2026",
+    opened: "Apr 2027 (planned)",
     highlight: true,
   },
 ];

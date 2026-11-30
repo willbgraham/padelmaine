@@ -11,18 +11,18 @@ import { facilitySpecs, locationData } from "@/lib/facilityData";
 import SectionHeading from "@/components/ui/SectionHeading";
 import {
   LayoutGrid,
-  ShoppingBag,
-  Wine,
-  GraduationCap,
+  Warehouse,
+  Coffee,
+  UtensilsCrossed,
   Trophy,
   Crown,
 } from "lucide-react";
 
 const iconMap = {
   LayoutGrid,
-  ShoppingBag,
-  Wine,
-  GraduationCap,
+  Warehouse,
+  Coffee,
+  UtensilsCrossed,
   Trophy,
   Crown,
 };
@@ -40,7 +40,7 @@ export default function Vision() {
           <SectionHeading
             subtitle="The Vision"
             title="Maine Padel Club"
-            description="Portland, Maine · Opening 2026"
+            description="Portland, Maine · Phase 1 planned for April 1, 2027"
             dark
           />
 

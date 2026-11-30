@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Maine Padel Club",
     title: "Maine Padel Club | Coming to Portland, Maine",
     description:
-      "The fastest-growing racket sport in the world is coming to Maine's most exciting new community. Join the Priority Access list today.",
+      "The fastest-growing racket sport in the world is coming to Maine's largest city. Join the Priority Access list today.",
     images: [
       {
         url: "/api/og",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Maine Padel Club | Coming to Portland, Maine",
     description:
-      "The fastest-growing racket sport in the world is coming to Maine's most exciting new community. Join the Priority Access list today.",
+      "The fastest-growing racket sport in the world is coming to Maine's largest city. Join the Priority Access list today.",
     images: ["/api/og"],
   },
   robots: {
@@ -102,7 +102,7 @@ export default function RootLayout({
                   "@id": `${siteUrl}/#sports-location`,
                   name: "Maine Padel Club",
                   description:
-                    "Maine's first premier padel club featuring 4 indoor and 2 outdoor courts, bar & restaurant, and pro shop. Located in Portland, Maine.",
+                    "Maine's first premier padel club, opening in phases in Portland, Maine: a temporary outdoor court, then a three-court indoor club with a coffee shop and bar, then a restaurant, lounge, terrace and covered outdoor stadium court.",
                   url: siteUrl,
                   image: `${siteUrl}/api/og`,
                   address: {
@@ -113,18 +113,14 @@ export default function RootLayout({
                     postalCode: "04101",
                     addressCountry: "US",
                   },
-                  geo: {
-                    "@type": "GeoCoordinates",
-                    latitude: 43.58,
-                    longitude: -70.37,
-                  },
                   sport: "Padel",
                   email: "william@padelmaine.com",
                   amenityFeature: [
-                    { "@type": "LocationFeatureSpecification", name: "4 Indoor Climate-Controlled Courts", value: true },
-                    { "@type": "LocationFeatureSpecification", name: "2 Outdoor Covered Courts", value: true },
-                    { "@type": "LocationFeatureSpecification", name: "Bar & Restaurant", value: true },
-                    { "@type": "LocationFeatureSpecification", name: "Pro Shop", value: true },
+                    { "@type": "LocationFeatureSpecification", name: "3 Indoor Courts", value: true },
+                    { "@type": "LocationFeatureSpecification", name: "Coffee Shop & Bar", value: true },
+                    { "@type": "LocationFeatureSpecification", name: "Men's & Women's Locker Rooms", value: true },
+                    { "@type": "LocationFeatureSpecification", name: "Restaurant, Lounge & Terrace", value: true },
+                    { "@type": "LocationFeatureSpecification", name: "Covered Outdoor Stadium Court", value: true },
                   ],
                   potentialAction: {
                     "@type": "ReserveAction",
@@ -184,7 +180,7 @@ export default function RootLayout({
                       name: "How many padel courts will there be?",
                       acceptedAnswer: {
                         "@type": "Answer",
-                        text: "The facility will feature 4 indoor climate-controlled courts and 2 outdoor covered courts, for a total of 6 padel courts.",
+                        text: "The club is opening in phases. Phase 1 is a single temporary outdoor court, planned for April 1, 2027. Phase 2 is a three-court indoor club, and Phase 3 adds a covered outdoor stadium court.",
                       },
                     },
                     {

@@ -30,7 +30,7 @@ import {
   Clock,
   Users,
   GraduationCap,
-  ShoppingBag,
+  Coffee,
   UtensilsCrossed,
   Building,
 } from "lucide-react";
@@ -39,7 +39,7 @@ const iconMap = {
   Clock,
   Users,
   GraduationCap,
-  ShoppingBag,
+  Coffee,
   UtensilsCrossed,
   Building,
 };
@@ -143,8 +143,7 @@ export default function Financials() {
                       payload: [
                         { value: "Court Revenue", type: "square", color: "#1a2e1a" },
                         { value: "Memberships", type: "square", color: "#2a4a2a" },
-                        { value: "Pro Shop", type: "square", color: "#3d6b3d" },
-                        { value: "Restaurant", type: "square", color: "#4e8a4e" },
+                        { value: "Food & Beverage", type: "square", color: "#4e8a4e" },
                         { value: "Lessons", type: "square", color: "#6ba06b" },
                         { value: "Events", type: "square", color: "#8ab88a" },
                       ],
@@ -163,14 +162,8 @@ export default function Financials() {
                     fill="#2a4a2a"
                   />
                   <Bar
-                    dataKey="proShop"
-                    name="Pro Shop"
-                    stackId="a"
-                    fill="#3d6b3d"
-                  />
-                  <Bar
-                    dataKey="restaurant"
-                    name="Restaurant"
+                    dataKey="foodBeverage"
+                    name="Food & Beverage"
                     stackId="a"
                     fill="#4e8a4e"
                   />

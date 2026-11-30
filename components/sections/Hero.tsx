@@ -54,7 +54,7 @@ export default function Hero() {
           className="mt-6 text-cream/70 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
         >
           The fastest-growing racket sport in the world, arriving in
-          Maine&apos;s most exciting new community.
+          Maine&apos;s largest city.
         </motion.p>
 
         <motion.div

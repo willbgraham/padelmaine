@@ -3,26 +3,26 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Phase 1 - The Outdoor Court",
   description:
-    "Phase 1 of Maine Padel: a professional flat-floor padel court with all-weather canopy coming to Portland, Maine in 2026. No concrete required - faster installation, lower cost.",
+    "Phase 1 of Maine Padel Club: a professional flat-floor padel court with all-weather canopy, planned for April 1, 2027 in Portland, Maine. No concrete required - faster installation, lower cost.",
   keywords: [
     "outdoor padel court Maine",
     "padel court Portland",
     "flat floor padel court",
     "padel canopy",
-    "Maine padel 2026",
+    "Maine padel 2027",
     "padel court installation",
     "padel New England",
   ],
   openGraph: {
     title: "Phase 1: The Outdoor Court | Maine Padel Club",
     description:
-      "The first step is here. A professional outdoor padel court with all-weather canopy coverage - coming to Portland, Maine in 2026.",
+      "The first step: a professional outdoor padel court with all-weather canopy coverage, planned for April 1, 2027 in Portland, Maine.",
     url: "https://padelmaine.com/phase-1",
   },
   twitter: {
     title: "Phase 1: The Outdoor Court | Maine Padel Club",
     description:
-      "The first step is here. A professional outdoor padel court with all-weather canopy coverage - coming to Portland, Maine in 2026.",
+      "The first step: a professional outdoor padel court with all-weather canopy coverage, planned for April 1, 2027 in Portland, Maine.",
   },
   alternates: {
     canonical: "https://padelmaine.com/phase-1",

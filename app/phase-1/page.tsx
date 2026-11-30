@@ -76,7 +76,7 @@ export default function Phase1Page() {
           {/* Badge */}
           <motion.div variants={fadeUp} className="mb-6">
             <span className="inline-block px-4 py-1.5 rounded-full bg-cream/15 border border-cream/30 text-cream/80 text-xs tracking-[0.2em] uppercase font-medium">
-              Coming in 2026
+              Planned for April 1, 2027
             </span>
           </motion.div>
 
@@ -91,7 +91,7 @@ export default function Phase1Page() {
             variants={fadeUp}
             className="text-cream/75 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10"
           >
-            Before the full facility opens its doors, we&apos;re bringing padel to Maine - starting with a professional outdoor court and all-weather canopy this year.
+            Before the full facility opens its doors, we&apos;re bringing padel to Maine - starting with a professional outdoor court and all-weather canopy.
           </motion.p>
 
           <motion.div variants={fadeUp}>
@@ -139,8 +139,8 @@ export default function Phase1Page() {
               className="text-charcoal/70 text-lg max-w-2xl mx-auto leading-relaxed"
             >
               Phase 1 is about planting the flag. A fully playable outdoor court with
-              all-weather protection - bringing community-accessible padel to Maine months
-              before the full indoor facility opens.
+              all-weather protection - bringing community-accessible padel to Maine
+              before the indoor club opens.
             </motion.p>
           </motion.div>
 
@@ -466,15 +466,22 @@ export default function Phase1Page() {
                 step: "Phase 1",
                 active: true,
                 title: "Outdoor Court + Canopy",
-                desc: "One professional flat-floor padel court with full canopy coverage. Open for play - no concrete, no delays.",
-                timing: "2026",
+                desc: "One temporary flat-floor padel court on pedestals, with full canopy coverage. No concrete.",
+                timing: "April 1, 2027",
               },
               {
                 step: "Phase 2",
                 active: false,
-                title: "Full Indoor Facility in Portland",
-                desc: "4 indoor + 2 outdoor courts, pro shop, bar & restaurant, training academy, and event space.",
-                timing: "2026+",
+                title: "Three-Court Indoor Club",
+                desc: "Three courts in a warehouse-style building, with a front desk, coffee shop and bar, and men's and women's locker rooms.",
+                timing: "",
+              },
+              {
+                step: "Phase 3",
+                active: false,
+                title: "Restaurant, Lounge & Stadium Court",
+                desc: "The back of the building is built out with a restaurant, lounge and terrace, plus a covered outdoor mini stadium court.",
+                timing: "",
               },
             ].map((item, i) => (
               <motion.div
@@ -505,7 +512,7 @@ export default function Phase1Page() {
                     }`}
                   >
                     {item.active && <span className="w-1.5 h-1.5 rounded-full bg-green-400" />}
-                    {item.step} · {item.timing}
+                    {item.timing ? `${item.step} · ${item.timing}` : item.step}
                   </div>
                   <h3 className="font-display text-xl font-bold text-cream mb-2">
                     {item.title}
