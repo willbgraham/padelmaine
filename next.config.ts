@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 // Deliberately not disallowed in robots.txt: crawlers must fetch these pages to see the noindex.
-const privatePages = ["/concept", "/concept.html", "/business-plan", "/business-plan.html"];
+const privatePages = [
+  "/concept",
+  "/concept.html",
+  "/concept-assets/:path*",
+  "/business-plan",
+  "/business-plan.html",
+];
 
 const nextConfig: NextConfig = {
   async headers() {

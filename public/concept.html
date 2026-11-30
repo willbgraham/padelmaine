@@ -6,7 +6,7 @@
   <title>Maine Padel Club — Portland Development Proposal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -23,6 +23,8 @@
       --gold-light:  #d9be8a;
       --gold-bg:     rgba(200,169,110,0.12);
       --gold-border: rgba(200,169,110,0.28);
+      --mono:        'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      --check:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23c8a96e' stroke-width='2'%3E%3Cpolyline points='1.5,5 4,7.5 8.5,2.5'/%3E%3C/svg%3E");
     }
 
     html, body {
@@ -60,7 +62,6 @@
       pointer-events: all;
     }
 
-    /* slide bg variants */
     .bg-a { background: radial-gradient(ellipse at 25% 60%, #244839 0%, var(--green) 65%); }
     .bg-b { background: linear-gradient(140deg, #142b1f 0%, var(--green) 100%); }
     .bg-c { background: var(--green); }
@@ -124,18 +125,26 @@
       font-weight: 700; line-height: 1.1; color: var(--cream);
       margin-bottom: 20px;
     }
+    h2.h2s { font-size: clamp(25px, 3vw, 40px); line-height: 1.14; margin-bottom: 16px; }
     .rule { width: 44px; height: 2px; background: var(--gold); margin-bottom: 28px; }
     .rule-c { margin-left: auto; margin-right: auto; }
+    .h2s + .rule { margin-bottom: 20px; }
     p.lead {
       font-size: clamp(14px, 1.4vw, 17px);
       line-height: 1.72; color: var(--cream-60);
     }
+    .note {
+      font-size: 11.5px; line-height: 1.55;
+      color: rgba(243,240,231,0.42); margin-top: 14px;
+    }
 
     /* ─── LAYOUT ─────────────────────────────────────── */
-    .wrap     { max-width: 1040px; width: 100%; }
-    .two-col  { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-    .three-col{ display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-    .center   { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .wrap      { max-width: 1040px; width: 100%; }
+    .wrap.wide { max-width: 1240px; }
+    .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .two-col.mid { align-items: center; }
+    .three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .center    { text-align: center; display: flex; flex-direction: column; align-items: center; }
 
     /* ─── PHASE BADGE ────────────────────────────────── */
     .badge {
@@ -173,6 +182,7 @@
       font-weight: 700; color: var(--cream);
       line-height: 1; margin-bottom: 7px;
     }
+    .card-val.sm { font-size: clamp(19px, 2vw, 24px); line-height: 1.25; }
     .card-val sup { font-size: 0.55em; color: var(--gold); vertical-align: top; margin-top: 4px; }
     .card-sub { font-size: 12px; line-height: 1.5; color: var(--cream-60); }
 
@@ -186,31 +196,25 @@
       color: var(--cream-60); line-height: 1.5;
     }
     .checks li:last-child { border-bottom: none; }
-    .chk {
-      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
-      background: var(--gold-bg); border: 1px solid var(--gold-border);
-      display: flex; align-items: center; justify-content: center;
+    .checks li::before, .pill::before {
+      content: ''; flex-shrink: 0;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold-bg) var(--check) center / 9px 9px no-repeat;
+      border: 1px solid var(--gold-border);
       margin-top: 1px;
     }
-    .chk svg { width: 9px; height: 9px; color: var(--gold); }
+    .checks.tight { margin-top: 18px; }
+    .checks.tight li { padding: 8px 0; }
 
     /* ─── TIMELINE ───────────────────────────────────── */
-    .timeline { display: flex; width: 100%; margin-top: 44px; }
+    .timeline { display: flex; width: 100%; margin-top: 30px; }
     .tphase {
       flex: 1; padding: 0 24px; text-align: center;
       position: relative;
     }
     .tphase + .tphase::before {
       content: ''; position: absolute; left: 0; top: 18px;
-      height: 56%; width: 1px; background: var(--cream-12);
-    }
-    .tnum {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: var(--gold); color: var(--green);
-      font-family: 'Playfair Display', serif;
-      font-size: 15px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 14px;
+      height: 70%; width: 1px; background: var(--cream-12);
     }
     .tyear {
       font-size: 10px; font-weight: 600;
@@ -257,7 +261,7 @@
       border: 1px solid var(--cream-12);
       border-radius: 100px;
     }
-    .pill .chk { margin: 0; }
+    .pill::before { margin-top: 0; }
 
     /* ─── CONTACT GRID ───────────────────────────────── */
     .cg { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin-top: 36px; align-items: center; }
@@ -267,6 +271,175 @@
       color: var(--gold);
     }
     .cg-val { font-size: clamp(14px, 1.3vw, 16px); color: var(--cream-60); }
+
+    /* ─── FACT + DATA TABLES ─────────────────────────── */
+    .facts { width: 100%; border-collapse: collapse; }
+    .facts td {
+      padding: 10px 0; border-bottom: 1px solid var(--cream-12);
+      font-size: clamp(12.5px, 1.12vw, 14.5px); line-height: 1.5;
+      vertical-align: top; color: var(--cream);
+    }
+    .facts tr:last-child td { border-bottom: none; }
+    .facts td:first-child {
+      font-family: var(--mono); font-size: 10px; font-weight: 500; line-height: 2.1;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); white-space: nowrap; padding-right: 22px; width: 1%;
+    }
+    .facts.small td { padding-top: 7px; padding-bottom: 7px; }
+    .facts.small td:last-child { font-size: clamp(12px, 1.02vw, 13.5px); }
+    .facts.small td:first-child { line-height: 1.95; }
+
+    .dtable { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .dtable th {
+      text-align: left; font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+      padding: 0 18px 10px 0; border-bottom: 1px solid var(--cream-30);
+    }
+    .dtable td {
+      padding: 11px 18px 11px 0; border-bottom: 1px solid var(--cream-06);
+      font-size: clamp(12.5px, 1.1vw, 14.5px); line-height: 1.5;
+      color: var(--cream-60); vertical-align: top;
+    }
+    .dtable td:first-child {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cream); white-space: nowrap; line-height: 2.1;
+    }
+    .dtable tr:last-child td { border-bottom: none; }
+
+    /* ─── FIGURES ────────────────────────────────────── */
+    .fig {
+      position: relative; margin: 0; border-radius: 10px; overflow: hidden;
+      background: #0f1d16; border: 1px solid var(--cream-12);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+    }
+    .fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .fig figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+      padding: 26px 14px 10px;
+      background: linear-gradient(transparent, rgba(8,15,11,0.9));
+      font-family: var(--mono); font-size: 10px; font-weight: 500; line-height: 1.4;
+      letter-spacing: 0.1em; text-transform: uppercase; color: rgba(243,240,231,0.9);
+    }
+    .fig figcaption span + span { color: rgba(243,240,231,0.55); text-align: right; }
+    .fig-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .fig-tag {
+      position: absolute; transform: translate(-50%, -100%);
+      font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; white-space: nowrap;
+      background: var(--cream); color: var(--green);
+      padding: 5px 9px; border-radius: 4px; border: 1.5px solid #D9542E;
+    }
+
+    /* Drawings sit on a light sheet, like the site plan they were traced from */
+    .sheet {
+      position: relative; background: #f5f2ea; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+    .sheet > svg, .sheet > img { display: block; width: 100%; height: 100%; }
+    .sheet > img { object-fit: contain; }
+    .sheet[data-zoom] { cursor: zoom-in; }
+    .sheet-tag, .sheet-zoom {
+      position: absolute; top: 10px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 600; line-height: 1;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #565b66;
+      background: rgba(245,242,234,0.92); border: 1px solid #c7c2b5;
+      padding: 6px 8px; border-radius: 4px; pointer-events: none;
+    }
+    .sheet-tag { left: 10px; }
+    .sheet-zoom { right: 10px; }
+    .sheet.map  { width: min(100%, calc(min(70vh, 640px) * 1.405)); aspect-ratio: 2800 / 1992; }
+    .sheet.plan { width: min(100%, calc(min(70vh, 640px) * 0.865)); aspect-ratio: 372 / 430; }
+    .sheet.draw { width: 100%; aspect-ratio: 4 / 3; }
+    .sheet.draw.section { width: min(100%, calc(min(40vh, 370px) * 2.436)); aspect-ratio: 134 / 55; margin: 0 auto; }
+    /* Two drawings in one frame, swapped by the switch beside them */
+    .sheet.cmp { width: min(100%, calc(min(66vh, 600px) * 1.228)); aspect-ratio: 528 / 430; background: #fff; }
+    .sheet.cmp > svg, .lb-stack > svg { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; }
+    .sheet.cmp > svg.on, .lb-stack > svg.on { opacity: 1; }
+    .seg {
+      display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 16px;
+      border: 1px solid var(--gold-border); border-radius: 999px; background: rgba(255,255,255,0.04);
+    }
+    .seg-btn {
+      font-family: var(--mono); font-size: 11px; font-weight: 600; line-height: 1;
+      letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+      color: var(--cream-60); background: transparent; border: 0; border-radius: 999px;
+      padding: 11px 16px; cursor: pointer; transition: background .2s, color .2s;
+    }
+    .seg-btn:hover { color: var(--cream); }
+    .seg-btn.on { background: var(--gold); color: var(--green); }
+    .seg-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+    .swap { display: grid; }
+    .swap > * { grid-area: 1 / 1; transition: opacity .3s ease; }
+    .swap > [aria-hidden="true"] { opacity: 0; visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet.cmp > svg, .lb-stack > svg, .swap > *, .seg-btn { transition: none; }
+    }
+    .sheet.plan.mini {
+      width: min(100%, calc(min(33vh, 290px) * 0.865));
+      margin: 0 auto 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
+
+    .figrow { display: grid; gap: 44px; align-items: center; }
+    .figrow.maprow  { grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); }
+    .figrow.planrow { grid-template-columns: minmax(0, 1fr) minmax(280px, 1.25fr); }
+    .figrow.planrow > .sheet { justify-self: end; }
+    .rail .badge { margin-bottom: 16px; }
+    .rail p.lead { font-size: clamp(13px, 1.2vw, 15px); line-height: 1.65; }
+
+    /* numbered callouts, matching the markers on the drawings */
+    .keys { list-style: none; margin-top: 4px; }
+    .keys li {
+      display: grid; grid-template-columns: 24px 1fr; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid var(--cream-06);
+      font-size: clamp(12.5px, 1.1vw, 14.5px); line-height: 1.5; color: var(--cream-60);
+    }
+    .keys li:last-child { border-bottom: none; }
+    .keys b { color: var(--cream); font-weight: 600; }
+    .key-n {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--gold); color: var(--green);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 12px; color: var(--cream-60); }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .legend i { display: inline-block; width: 16px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+    .legend i.line { height: 0; border-radius: 0; border-top: 2px dashed; }
+    .subhead {
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--cream-30); margin: 18px 0 8px;
+    }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .step { margin: 0; }
+    .step img {
+      display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+      border-radius: 6px; border: 1px solid var(--cream-12);
+    }
+    .step figcaption { font-size: 11.5px; line-height: 1.4; color: var(--cream-60); margin-top: 6px; }
+    .step b { color: var(--gold); font-weight: 600; margin-right: 3px; }
+
+    /* ─── LIGHTBOX ───────────────────────────────────── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(8,15,11,0.95);
+      padding: 26px; cursor: zoom-out;
+    }
+    .lightbox[hidden] { display: none; }
+    .lb-body { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .lb-body img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #f5f2ea; }
+    .lb-body svg { flex: none; border-radius: 8px; background: #f5f2ea; }
+    .lb-stack { position: relative; flex: none; border-radius: 8px; overflow: hidden; background: #fff; }
+    .lb-stack > svg { width: 100%; height: 100%; border-radius: 0; background: #fff; }
+    .lightbox.has-seg { padding-top: 70px; }
+    .lb-seg { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); margin: 0; background: rgba(8,15,11,0.9); cursor: default; }
+    .lb-close {
+      position: absolute; top: 14px; right: 18px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cream-60);
+    }
 
     /* ─── PHONES & SHORT SCREENS: SCROLLING PAGE ─────── */
     @media (max-width: 760px), (max-height: 520px) {
@@ -284,10 +457,19 @@
       .counter, .nav { display: none; }
       .two-col   { grid-template-columns: 1fr; gap: 24px; }
       .three-col { grid-template-columns: 1fr; gap: 12px; }
-      .timeline  { flex-direction: column; gap: 28px; margin-top: 32px; }
+      .figrow.maprow, .figrow.planrow { grid-template-columns: 1fr; gap: 24px; }
+      .seg { display: flex; }
+      .seg-btn { flex: 1; padding: 14px 8px; }
+      .lb-seg { width: calc(100% - 32px); }
+      .figrow.planrow > .sheet { justify-self: center; }
+      .sheet.draw .sheet-tag, .sheet.draw .sheet-zoom { display: none; }
+      .sheet.cmp .sheet-zoom { display: none; }
+      .timeline  { flex-direction: column; gap: 32px; margin-top: 28px; }
       .tphase    { padding: 0; }
       .tphase + .tphase::before { display: none; }
       .stat      { padding: 0 10px; }
+      .dtable    { display: block; overflow-x: auto; }
+      .facts td:first-child, .dtable td:first-child { white-space: normal; }
     }
   </style>
 </head>
@@ -299,12 +481,12 @@
 <div class="deck" id="deck">
 
   <!-- ── 01 COVER ───────────────────────────────────── -->
-  <div class="slide bg-a active" data-n="0">
+  <div class="slide bg-a active">
     <div class="center wrap">
-      <div class="eyebrow">Portland, Maine · Development Proposal</div>
+      <div class="eyebrow">Development Proposal · Technology Park Drive, Portland</div>
       <h1>Maine<br>Padel<br>Club</h1>
       <div class="rule rule-c"></div>
-      <p class="lead" style="text-align:center;max-width:460px;">
+      <p class="lead" style="text-align:center;max-width:480px;">
         A phased proposal to bring world-class padel to Portland —
         from a temporary pilot court to a full destination venue.
       </p>
@@ -314,8 +496,8 @@
           <div class="stat-l">Phases</div>
         </div>
         <div class="stat">
-          <div class="stat-v">4<span>+</span></div>
-          <div class="stat-l">Courts</div>
+          <div class="stat-v">4</div>
+          <div class="stat-l">Courts at full build</div>
         </div>
         <div class="stat">
           <div class="stat-v" style="font-size:clamp(22px,2.6vw,34px);line-height:1.15;">April 1<br>2027</div>
@@ -325,8 +507,40 @@
     </div>
   </div>
 
-  <!-- ── 02 WHAT IS PADEL ────────────────────────────── -->
-  <div class="slide bg-b" data-n="1">
+  <!-- ── 02 THE PROPOSAL ────────────────────────────── -->
+  <div class="slide bg-b">
+    <div class="wrap wide">
+      <div class="two-col mid">
+        <div>
+          <div class="eyebrow">The Proposal</div>
+          <h2 class="h2s">A padel club for Portland, built in three phases</h2>
+          <div class="rule"></div>
+          <p class="lead" style="margin-bottom:14px;">
+            Maine Padel Club proposes to build Maine's first padel club on Unit 3
+            of the Portland Technology Park.
+          </p>
+          <p class="lead">
+            The project is phased so that each step is modest on its own: one
+            temporary outdoor court first, then a three-court indoor club, then a
+            restaurant, lounge and covered show court.
+          </p>
+        </div>
+        <table class="facts">
+          <tr><td>Proposed by</td><td>Maine Padel Club · William Graham, Club Director</td></tr>
+          <tr><td>Site</td><td>Unit 3, Portland Technology Park, Technology Park Drive, Portland, ME 04101</td></tr>
+          <tr><td>Parcel</td><td>1.66± acres</td></tr>
+          <tr><td>Zoning</td><td>I-M, Moderate-Impact Industrial</td></tr>
+          <tr><td>Proposed use</td><td>Padel club: outdoor and indoor courts with a bar, and later a restaurant</td></tr>
+          <tr><td>Courts</td><td>One temporary court, then three covered courts, then a covered outdoor show court</td></tr>
+          <tr><td>Parking</td><td>About 40 stalls, built with Phase 2</td></tr>
+          <tr><td>First step</td><td>Phase 1 planned for April 1, 2027</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 03 WHAT IS PADEL ────────────────────────────── -->
+  <div class="slide bg-c">
     <div class="wrap">
       <div class="eyebrow">The Sport</div>
       <h2>What is Padel?</h2>
@@ -334,15 +548,14 @@
       <div class="two-col">
         <div>
           <p class="lead" style="margin-bottom:16px;">
-            Padel is a racket sport played on an enclosed glass-walled court —
-            roughly one-third the size of a tennis court. It blends elements of
-            tennis and squash: easy to pick up in minutes, deeply strategic at
-            higher levels.
+            Padel is a racket sport played as doubles on an enclosed court about
+            one-third the size of a tennis court. It blends tennis and squash:
+            easy to pick up in minutes, deeply strategic at higher levels.
           </p>
           <p class="lead">
-            It is the fastest-growing racket sport in the world, with explosive
-            adoption across Europe, Latin America, and now the United States.
-            Portland has zero courts within 100 miles. The opportunity is entirely unserved.
+            Each court is 33′ × 66′, enclosed by glass and mesh walls that are
+            part of play. It is the fastest-growing racket sport in the world,
+            and Maine has no courts yet.
           </p>
         </div>
         <div class="three-col" style="grid-template-columns:1fr 1fr;">
@@ -357,22 +570,22 @@
             <div class="card-sub">Nations with padel facilities</div>
           </div>
           <div class="card">
-            <div class="card-lbl">Growth</div>
-            <div class="card-val" style="font-size:22px;line-height:1.3;">Fastest</div>
-            <div class="card-sub">Racket sport globally</div>
+            <div class="card-lbl">Court size</div>
+            <div class="card-val sm">33′ × 66′</div>
+            <div class="card-sub">10 m × 20 m, played as doubles</div>
           </div>
           <div class="card">
-            <div class="card-lbl">Portland</div>
+            <div class="card-lbl">In Maine</div>
             <div class="card-val">0</div>
-            <div class="card-sub">Courts within 100 miles</div>
+            <div class="card-sub">Padel courts today</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── 03 WHY PORTLAND ────────────────────────────── -->
-  <div class="slide bg-c" data-n="2">
+  <!-- ── 04 WHY PORTLAND ────────────────────────────── -->
+  <div class="slide bg-b">
     <div class="wrap">
       <div class="eyebrow">The Location</div>
       <h2>Why Portland?</h2>
@@ -380,212 +593,476 @@
       <div class="two-col">
         <div>
           <p class="lead" style="margin-bottom:16px;">
-            Portland is Maine's most vibrant city — with a world-class food
-            scene, a highly active year-round population, and a culture of
-            outdoor recreation and wellness.
+            Portland is Maine's largest city, with an active, year-round
+            population and a strong culture of food, recreation and wellness.
           </p>
           <p class="lead">
-            The Greater Portland region ranks among the top U.S. metros for
-            health and fitness spending per capita, and no padel facility exists
-            within 100 miles. The market is entirely unserved.
+            The nearest padel clubs are in the Boston area, about 100 miles away.
+            Players from Greater Portland have nowhere to play closer to home.
           </p>
         </div>
+        <ul class="checks">
+          <li>Greater Portland metro population of about 571,000</li>
+          <li>No padel courts in Maine today</li>
+          <li>Nearest clubs about 100 miles away, around Boston</li>
+          <li>A site directly off I-95 at Exit 47</li>
+          <li>Direct access to the Portland Trails system</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 05 THE SITE ────────────────────────────────── -->
+  <div class="slide bg-c">
+    <div class="wrap wide">
+      <div class="two-col mid">
+        <figure class="fig" style="aspect-ratio:962/782;">
+          <img src="/concept-assets/aerial.jpg" alt="Aerial view of Technology Park Drive, off Rand Road beside the I-95 interchange, with the proposed site outlined">
+          <svg class="fig-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="51.6,38.1 54,39.1 54,47.9 52.8,48.9 49.8,49.4 49.7,45.4 48.3,44.2 46.9,41.1 48,38.7 48.2,39.3 51.1,39.3" fill="rgba(217,84,46,0.28)" stroke="#D9542E" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="fig-tag" style="left:57%;top:36%;">Unit 3 · 1.66± ac</span>
+          <figcaption><span>Aerial · approximate site location</span><span>Imagery: Google Maps</span></figcaption>
+        </figure>
         <div>
-          <ul class="checks">
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>571,000+ Greater Portland MSA population</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>$125K median household income in the region</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Zero padel courts within 100 miles</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Top 10 US city for health &amp; wellness spending</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Year-round active lifestyle culture</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Strong tourism and destination dining base</li>
-          </ul>
+          <div class="eyebrow">The Site</div>
+          <h2 class="h2s">Unit 3, Portland Technology Park</h2>
+          <div class="rule"></div>
+          <table class="facts">
+            <tr><td>Address</td><td>Technology Park Drive, Portland, ME 04101</td></tr>
+            <tr><td>Parcel</td><td>Unit 3 · 1.66± acres</td></tr>
+            <tr><td>Zoning</td><td>I-M</td></tr>
+            <tr><td>Access</td><td>Off Rand Road at I-95 Exit 47</td></tr>
+            <tr><td>Setting</td><td>Wooded on all sides, beside the park's trailhead parking</td></tr>
+          </table>
+          <p class="note">Parcel size and zoning are taken from the property listing.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── 04 PHASED OVERVIEW ─────────────────────────── -->
-  <div class="slide bg-b" data-n="3">
-    <div class="wrap center">
+  <!-- ── 06 SITE PLAN ───────────────────────────────── -->
+  <div class="slide bg-b">
+    <div class="wrap wide">
+      <div class="figrow maprow">
+        <div class="sheet map" data-plan="full" data-base data-zoom role="button" tabindex="0" aria-label="Enlarge the site plan">
+          <span class="sheet-zoom">Click to enlarge</span>
+        </div>
+        <div class="rail">
+          <div class="eyebrow">Site Plan</div>
+          <h2 class="h2s">Unit 3 at full build</h2>
+          <div class="rule"></div>
+          <ul class="keys">
+            <li><span class="key-n">1</span><span><b>Court hall.</b> Three covered courts under one clear-span roof, with the entrance, bar and locker rooms along the north side.</span></li>
+            <li><span class="key-n">2</span><span><b>Build-out and terrace.</b> About 50′ added behind the hall for the restaurant and lounge.</span></li>
+            <li><span class="key-n">3</span><span><b>Covered show court</b> with spectator seating.</span></li>
+            <li><span class="key-n">4</span><span><b>Parking court.</b> About 40 stalls on a drive that enters where the park's plan has its driveway.</span></li>
+          </ul>
+          <div class="legend">
+            <span><i style="background:#f5f2ea;border:2px solid #D8382E;"></i>Property line</span>
+            <span><i style="background:#2E6BE6;"></i>Padel court</span>
+            <span><i style="background:#C4BDA9;"></i>Parking and drive</span>
+            <span><i class="line" style="border-color:#C8341B;"></i>15′ zoning setback</span>
+            <span><i class="line" style="border-color:#8a5a4e;"></i>Pipeline easement (approx.)</span>
+          </div>
+          <p class="note">
+            Buildings, courts and parking are all kept west of the pipeline
+            easement shown on the park's site plan, and the buildings sit inside
+            the 15′ setbacks of the I-M zone. The dashed drive shows how the route
+            to the trailhead parking can continue. The parcel boundary is traced
+            from the Unit 3 survey and its dimensions are estimates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 07 PARK PLAN AND PROPOSAL ──────────────────── -->
+  <div class="slide bg-c">
+    <div class="wrap wide">
+      <div class="figrow maprow">
+        <div class="sheet cmp" data-toggle data-zoom role="button" tabindex="0" aria-label="Enlarge the drawing">
+          <span class="sheet-tag" data-tag>Park site plan · 2018</span>
+          <span class="sheet-zoom">Click to enlarge</span>
+        </div>
+        <div class="rail">
+          <div class="eyebrow">Unit 3 · Before and After</div>
+          <h2 class="h2s">The park's 2018 plan, and this proposal</h2>
+          <div class="rule"></div>
+          <div class="seg" role="group" aria-label="Choose which plan to show">
+            <button type="button" class="seg-btn" data-show="old">2018 park plan</button>
+            <button type="button" class="seg-btn" data-show="new">This proposal</button>
+          </div>
+          <div class="swap">
+            <ul class="keys" data-for="old">
+              <li><span class="key-n">1</span><span><b>Building.</b> 10,000 sf on one story, in the north half of Unit 3.</span></li>
+              <li><span class="key-n">2</span><span><b>Drive.</b> Runs along the south side of the building and on across the pipeline easement to the trailhead parking.</span></li>
+              <li><span class="key-n">3</span><span><b>Parking.</b> 31 spaces south of the drive.</span></li>
+              <li><span class="key-n">4</span><span><b>Trailhead parking.</b> 17 spaces east of the easement.</span></li>
+            </ul>
+            <ul class="keys" data-for="new">
+              <li><span class="key-n">1</span><span><b>Court hall.</b> 12,800 sf in the middle of Unit 3, later 17,800 sf with the restaurant and lounge.</span></li>
+              <li><span class="key-n">2</span><span><b>Drive.</b> Enters at the same point, runs through the parking court, and can continue east to the trailhead parking (dashed).</span></li>
+              <li><span class="key-n">3</span><span><b>Parking.</b> About 40 stalls north of the building.</span></li>
+              <li><span class="key-n">4</span><span><b>Trailhead parking.</b> Unchanged.</span></li>
+            </ul>
+          </div>
+          <p class="note">
+            Both drawings are at the same scale and position, so switching
+            between them shows exactly what moves.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 08 PHASED OVERVIEW ─────────────────────────── -->
+  <div class="slide bg-c">
+    <div class="wrap wide center">
       <div class="eyebrow">Development Plan</div>
-      <h2>A Phased Approach</h2>
-      <div class="rule rule-c"></div>
-      <p class="lead" style="text-align:center;max-width:520px;">
-        Each phase builds on proven demand, minimises risk, and deepens the
-        club's presence in Portland — from a lightweight pilot to a full
-        destination venue.
-      </p>
+      <h2 class="h2s">A Phased Approach</h2>
+      <div class="rule rule-c" style="margin-bottom:0;"></div>
       <div class="timeline">
         <div class="tphase">
-          <div class="tnum">1</div>
-          <div class="tyear">April 1, 2027</div>
+          <div class="sheet plan mini" data-plan="1"></div>
+          <div class="tyear">Phase 1 · April 1, 2027</div>
           <div class="ttitle">Pilot Court</div>
-          <div class="tdesc">A single temporary outdoor court on pedestals. No concrete. Fast to install, fully removable. Proof of concept.</div>
+          <div class="tdesc">One temporary outdoor court on pedestals. No concrete.</div>
         </div>
         <div class="tphase">
-          <div class="tnum">2</div>
-          <div class="tyear">Following Phase 1</div>
+          <div class="sheet plan mini" data-plan="2"></div>
+          <div class="tyear">Phase 2 · Following Phase 1</div>
           <div class="ttitle">Core Facility</div>
-          <div class="tdesc">Three-court warehouse building with front desk, coffee bar, and locker rooms. The full padel experience.</div>
+          <div class="tdesc">A pre-engineered steel building with three covered courts, a bar and front desk, and locker rooms.</div>
         </div>
         <div class="tphase">
-          <div class="tnum">3</div>
-          <div class="tyear">Following Phase 2</div>
+          <div class="sheet plan mini" data-plan="3"></div>
+          <div class="tyear">Phase 3 · Following Phase 2</div>
           <div class="ttitle">Full Campus</div>
-          <div class="tdesc">Restaurant, lounge, terrace, and a covered outdoor stadium court. A destination for Portland.</div>
+          <div class="tdesc">A build-out behind the hall for a restaurant, lounge and terrace, plus a covered outdoor show court.</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── 05 PHASE 1 ─────────────────────────────────── -->
-  <div class="slide bg-c" data-n="4">
-    <div class="wrap">
-      <div class="badge"><div class="badge-n">1</div><div class="badge-t">Phase One · April 1, 2027</div></div>
-      <h2>The Pilot Court</h2>
+  <!-- ── 09 PHASE 1 ─────────────────────────────────── -->
+  <div class="slide bg-b">
+    <div class="wrap wide">
+      <div class="two-col mid">
+        <div>
+          <div class="badge"><div class="badge-n">1</div><div class="badge-t">Phase One · April 1, 2027</div></div>
+          <h2>The Pilot Court</h2>
+          <div class="rule"></div>
+          <p class="lead" style="margin-bottom:14px;">
+            One professional padel court, set on adjustable pedestals at the south
+            end of the parcel. No concrete is poured: the court stands on a steel
+            frame over the existing ground.
+          </p>
+          <p class="lead">
+            It brings padel to Portland before the indoor club is built, under an
+            all-weather canopy for play in any season.
+          </p>
+          <ul class="checks tight">
+            <li>One temporary outdoor court</li>
+            <li>Pedestal base, no concrete</li>
+            <li>All-weather canopy</li>
+          </ul>
+        </div>
+        <figure class="fig" style="aspect-ratio:16/9;">
+          <img src="/concept-assets/p1-court-canopy.jpg" alt="Rendering of a single padel court under a white canopy roof, standing in a grass clearing surrounded by trees">
+          <figcaption><span>Court and canopy system</span><span>Manufacturer rendering</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 10 PHASE 1 LAYOUT ──────────────────────────── -->
+  <div class="slide bg-c">
+    <div class="wrap wide">
+      <div class="figrow planrow">
+        <div class="sheet plan" data-plan="1" data-zoom role="button" tabindex="0" aria-label="Enlarge the Phase 1 site layout">
+          <span class="sheet-tag">Phase 1 · Site layout</span>
+        </div>
+        <div class="rail">
+          <div class="eyebrow">Phase One · Layout</div>
+          <h2 class="h2s">Where the pilot court sits</h2>
+          <ul class="keys">
+            <li><span class="key-n">1</span><span><b>Temporary court.</b> A 33′ × 66′ court under a 72′ × 39′ canopy, shown at the south end of the parcel where the show court is planned. Its final position is to be confirmed.</span></li>
+          </ul>
+          <div class="subhead">Built without concrete</div>
+          <div class="steps">
+            <figure class="step">
+              <img src="/concept-assets/p1-step-pedestals.jpg" alt="Adjustable pedestals standing in rows on a lawn">
+              <figcaption><b>1</b>Adjustable pedestals are set on the ground</figcaption>
+            </figure>
+            <figure class="step">
+              <img src="/concept-assets/p1-step-frame.jpg" alt="A steel grid frame carried on the pedestals">
+              <figcaption><b>2</b>A steel frame and deck go on top</figcaption>
+            </figure>
+            <figure class="step">
+              <img src="/concept-assets/p1-step-court.jpg" alt="Court walls being erected on the finished deck">
+              <figcaption><b>3</b>The court walls go up on the deck</figcaption>
+            </figure>
+          </div>
+          <table class="facts small" style="margin-top:14px;">
+            <tr><td>Court</td><td>33′ × 66′ (10 m × 20 m)</td></tr>
+            <tr><td>Canopy</td><td>72′ × 39′ (22 m × 12 m), up to about 32′ high</td></tr>
+            <tr><td>Base</td><td>Adjustable pedestals and a steel frame. No concrete poured</td></tr>
+          </table>
+          <div class="legend">
+            <span><i style="background:#2E6BE6;"></i>This phase</span>
+            <span><i class="line" style="border-color:#A39E92;"></i>Later phases</span>
+            <span><i class="line" style="border-color:#C8341B;"></i>15′ zoning setback</span>
+            <span><i class="line" style="border-color:#8a5a4e;"></i>Pipeline easement (approx.)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 11 PHASE 2 ─────────────────────────────────── -->
+  <div class="slide bg-b">
+    <div class="wrap wide">
+      <div class="two-col mid">
+        <div>
+          <div class="badge"><div class="badge-n">2</div><div class="badge-t">Phase Two</div></div>
+          <h2>The Core Facility</h2>
+          <div class="rule"></div>
+          <p class="lead" style="margin-bottom:14px;">
+            A pre-engineered steel building with three covered courts under one
+            clear-span roof. The entrance, a coffee and drinks bar that doubles as
+            the front desk, and the locker rooms run along its north side, facing
+            the parking court.
+          </p>
+          <p class="lead">
+            Phase 2 is deliberately lean. The court hall starts unheated and
+            uninsulated, with the option to add both later. The front strip is
+            insulated and heated.
+          </p>
+          <ul class="checks tight">
+            <li>Three covered courts</li>
+            <li>Bar and front desk at the entrance</li>
+            <li>Men's and women's locker rooms with bathrooms</li>
+          </ul>
+        </div>
+        <div class="sheet draw" data-draw="hall-plan" data-zoom role="button" tabindex="0" aria-label="Enlarge the court hall floor plan">
+          <span class="sheet-tag">Phase 2 · Floor plan</span>
+          <span class="sheet-zoom">Click to enlarge</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 12 PHASE 2 LAYOUT ──────────────────────────── -->
+  <div class="slide bg-c">
+    <div class="wrap wide">
+      <div class="figrow planrow">
+        <div class="sheet plan" data-plan="2" data-zoom role="button" tabindex="0" aria-label="Enlarge the Phase 2 site layout">
+          <span class="sheet-tag">Phase 2 · Site layout</span>
+        </div>
+        <div class="rail">
+          <div class="eyebrow">Phase Two · Layout</div>
+          <h2 class="h2s">The court hall and parking court</h2>
+          <ul class="keys">
+            <li><span class="key-n">1</span><span><b>Court hall.</b> Three covered courts, each 33′ × 66′, with 9′ aisles between them and no columns in the hall.</span></li>
+            <li><span class="key-n">2</span><span><b>Front strip.</b> Entrance in the center of the north wall, with the bar and front desk to the west and the locker rooms and bathrooms to the east.</span></li>
+            <li><span class="key-n">3</span><span><b>Parking court.</b> About 40 stalls on both sides of a 24′ drive aisle, with two accessible stalls and bicycle parking beside the entrance.</span></li>
+            <li><span class="key-n">4</span><span><b>Site entrance</b> from Technology Park Drive, where the park's plan has its driveway.</span></li>
+          </ul>
+          <table class="facts small" style="margin-top:10px;">
+            <tr><td>Building</td><td>Pre-engineered steel, about 128′ × 100′ (about 12,800 sf)</td></tr>
+            <tr><td>Height</td><td>26′ at the eaves, about 34′ at the ridge. The zone allows 75′</td></tr>
+            <tr><td>Setbacks</td><td>More than 20′ from every lot line, where the zone asks for 15′, and about 11′ clear of the easement</td></tr>
+            <tr><td>Parking</td><td>About 40 stalls, each 9′ × 18′. The zone allows up to 42 for this building</td></tr>
+          </table>
+          <div class="legend">
+            <span><i style="background:#2E6BE6;"></i>This phase</span>
+            <span><i style="background:#2E6BE6;opacity:.45;"></i>Built earlier</span>
+            <span><i class="line" style="border-color:#A39E92;"></i>Later phases</span>
+            <span><i class="line" style="border-color:#C8341B;"></i>15′ zoning setback</span>
+            <span><i class="line" style="border-color:#8a5a4e;"></i>Pipeline easement (approx.)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 13 PHASE 2 BUILDING ────────────────────────── -->
+  <div class="slide bg-b">
+    <div class="wrap wide">
+      <div class="eyebrow">Phase Two · The Building</div>
+      <h2 class="h2s">One clear span over three courts</h2>
+      <div class="sheet draw section" data-draw="hall-section" data-zoom role="button" tabindex="0" aria-label="Enlarge the court hall cross-section">
+        <span class="sheet-tag">Phase 2 · Section</span>
+      </div>
+      <div class="two-col" style="margin-top:18px; gap:40px;">
+        <table class="facts small">
+          <tr><td>Structure</td><td>Pre-engineered steel with a gable roof. 128′ long × 100′ clear span, in five bays, with no columns inside</td></tr>
+          <tr><td>Height</td><td>26′ at the eaves and about 34′-4″ at the ridge. Roof pitch 2:12</td></tr>
+          <tr><td>Over the courts</td><td>At least 20′ clear, and 26′-3″ (8 m) over the middle of each court (blue dashes). As drawn: about 22′-10″ at the lowest point and 29′-7″ over the nets</td></tr>
+        </table>
+        <table class="facts small">
+          <tr><td>Envelope</td><td>Metal wall and roof panels. The hall starts unheated and uninsulated, and is framed to take insulation and heating later</td></tr>
+          <tr><td>Front strip</td><td>18′ deep along the north wall, insulated and heated: bar and front desk, lounge, locker rooms with bathrooms</td></tr>
+          <tr><td>Openings</td><td>Glazed entrance and bar windows on the north side, an overhead door on the west side, and five exit doors</td></tr>
+        </table>
+      </div>
+      <p class="note">
+        Concept for review and pricing. The steel shown is a placeholder: the
+        building supplier's engineer sizes the frames and foundations to the
+        building code the City enforces.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── 14 PHASE 3 ─────────────────────────────────── -->
+  <div class="slide bg-b">
+    <div class="wrap wide">
+      <div class="figrow planrow">
+        <div class="sheet plan" data-plan="3" data-zoom role="button" tabindex="0" aria-label="Enlarge the Phase 3 site layout">
+          <span class="sheet-tag">Phase 3 · Site layout</span>
+        </div>
+        <div class="rail">
+          <div class="badge"><div class="badge-n">3</div><div class="badge-t">Phase Three</div></div>
+          <h2 class="h2s">The Full Campus</h2>
+          <p class="lead" style="margin-bottom:10px;">
+            The back of the building is built out with a restaurant and a lounge
+            that open onto a terrace. Beyond it, a covered outdoor show court
+            with spectator seating gives the club a home for finals and club events.
+          </p>
+          <ul class="keys">
+            <li><span class="key-n">1</span><span><b>Build-out.</b> About 50′ added behind the court hall for the restaurant and lounge.</span></li>
+            <li><span class="key-n">2</span><span><b>Terrace</b> between the build-out and the show court.</span></li>
+            <li><span class="key-n">3</span><span><b>Covered show court.</b> An outdoor court with spectator seating on three sides.</span></li>
+          </ul>
+          <table class="facts small" style="margin-top:10px;">
+            <tr><td>Build-out</td><td>About 100′ × 50′ (about 5,000 sf)</td></tr>
+            <tr><td>Show court</td><td>33′ × 66′, about 89′ × 46′ with seating</td></tr>
+          </table>
+          <div class="legend">
+            <span><i style="background:#2E6BE6;"></i>This phase</span>
+            <span><i style="background:#2E6BE6;opacity:.45;"></i>Built earlier</span>
+            <span><i class="line" style="border-color:#C8341B;"></i>15′ zoning setback</span>
+            <span><i class="line" style="border-color:#8a5a4e;"></i>Pipeline easement (approx.)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 15 PROGRAM BY PHASE ────────────────────────── -->
+  <div class="slide bg-c">
+    <div class="wrap wide">
+      <div class="eyebrow">Program</div>
+      <h2 class="h2s">What gets built, phase by phase</h2>
+      <div class="rule"></div>
+      <table class="dtable">
+        <thead>
+          <tr><th></th><th>Phase 1</th><th>Phase 2</th><th>Phase 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Courts</td><td>One temporary outdoor court</td><td>Three covered courts</td><td>One covered outdoor show court</td></tr>
+          <tr><td>Building</td><td>None. The court stands on pedestals under a canopy</td><td>Pre-engineered steel court hall of about 12,800 sf, about 34′ high</td><td>Rear build-out of about 5,000 sf, for about 17,800 sf in all</td></tr>
+          <tr><td>Inside</td><td>—</td><td>Bar and front desk, men's and women's locker rooms with bathrooms</td><td>Restaurant, lounge and terrace</td></tr>
+          <tr><td>Parking</td><td>To be confirmed</td><td>About 40 stalls on a 24′ drive aisle</td><td>No change</td></tr>
+          <tr><td>Timing</td><td>April 1, 2027</td><td>Following Phase 1</td><td>Following Phase 2</td></tr>
+        </tbody>
+      </table>
+      <p class="note">
+        At full build: four courts and about 17,800 sf of building on a 1.66-acre
+        parcel, roughly a quarter of the lot. Areas are measured from the concept
+        site plan and are approximate.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── 16 WORKING WITH THE CITY ───────────────────── -->
+  <div class="slide bg-b">
+    <div class="wrap wide">
+      <div class="eyebrow">Working with the City</div>
+      <h2 class="h2s">What we know, and what we'd like to confirm</h2>
       <div class="rule"></div>
       <div class="two-col">
         <div>
-          <p class="lead" style="margin-bottom:16px;">
-            Phase 1 is a single professional outdoor padel court installed on a
-            temporary pedestal system — no concrete footings, no permanent
-            modifications to the site.
-          </p>
-          <p class="lead">
-            Fitted with an all-weather canopy for year-round play. The goal is to
-            introduce Portland to padel, build a waiting list, and demonstrate
-            demand before the larger facility investment.
+          <div class="subhead" style="margin-top:0;">How the concept fits the I-M zone</div>
+          <table class="facts small">
+            <tr><td>Use</td><td>A padel club is a recreation and amusement center, a permitted use in I-M</td></tr>
+            <tr><td>Setbacks</td><td>15′ required from the street, sides and rear. The buildings sit more than 20′ from every lot line</td></tr>
+            <tr><td>Height</td><td>75′ allowed. The court hall is about 34′ at the ridge</td></tr>
+            <tr><td>Open space</td><td>15% landscaped open space required. Nearly half the lot stays unbuilt and unpaved</td></tr>
+            <tr><td>Parking</td><td>No minimum, and a maximum of one stall per 300 sf: 42 for Phase 2. The plan shows about 40 stalls of 9′ × 18′ on a 24′ aisle</td></tr>
+            <tr><td>Bicycles</td><td>One space per 2,500 sf required: five in Phase 2, seven at full build. The plan shows eight</td></tr>
+            <tr><td>Easement</td><td>The 100′ pipeline easement on the park's site plan crosses the east side of Unit 3. Buildings, courts and parking all stay west of it</td></tr>
+          </table>
+          <p class="note">
+            Our reading of the City of Portland Land Use Code (edition effective
+            August 24, 2026) and Technical Manual, to be confirmed with Planning staff.
           </p>
         </div>
         <div>
-          <ul class="checks">
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>1 professional padel court</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Pedestal system — no concrete required</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>All-weather canopy for year-round play</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Fully removable — zero permanent site impact</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Rapid installation (weeks, not months)</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Community events &amp; open play sessions</li>
+          <div class="subhead" style="margin-top:0;">Items to confirm</div>
+          <ul class="keys">
+            <li><span class="key-n">1</span><span>Food and beverage as accessory uses: the bar in Phase 2, then the restaurant and lounge in Phase 3</span></li>
+            <li><span class="key-n">2</span><span>Spectator seating at the outdoor show court</span></li>
+            <li><span class="key-n">3</span><span>The review path for each phase, including the temporary Phase 1 court, and whether to file one phased site plan</span></li>
+            <li><span class="key-n">4</span><span>Parking in front of the building, given the easement and the shape of the lot</span></li>
+            <li><span class="key-n">5</span><span>Stormwater management, and tree clearing on the wooded lot</span></li>
+            <li><span class="key-n">6</span><span>Amending the Unit 3 layout on the park's 2018 site plan, including the drive to the trailhead parking that crosses Unit 3</span></li>
           </ul>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── 06 PHASE 2 ─────────────────────────────────── -->
-  <div class="slide bg-b" data-n="5">
-    <div class="wrap">
-      <div class="badge"><div class="badge-n">2</div><div class="badge-t">Phase Two</div></div>
-      <h2>The Core Facility</h2>
-      <div class="rule"></div>
-      <div class="two-col">
-        <div>
-          <p class="lead" style="margin-bottom:16px;">
-            Phase 2 is the core padel club — a warehouse-style building housing
-            three full padel courts alongside a welcoming front-of-house and
-            proper changing facilities.
-          </p>
-          <p class="lead">
-            Designed for functionality and atmosphere. This is a real club:
-            membership-driven, community-centered, with everything players need
-            to train, compete, and connect.
-          </p>
-        </div>
-        <div>
-          <ul class="checks">
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>3 full indoor padel courts</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Warehouse-style building — efficient, high-ceiling</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Front desk &amp; reception area</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Coffee shop &amp; bar</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Men's &amp; women's locker rooms with showers</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Member storage &amp; equipment rental</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 07 PHASE 3 ─────────────────────────────────── -->
-  <div class="slide bg-c" data-n="6">
-    <div class="wrap">
-      <div class="badge"><div class="badge-n">3</div><div class="badge-t">Phase Three</div></div>
-      <h2>The Full Campus</h2>
-      <div class="rule"></div>
-      <div class="two-col">
-        <div>
-          <p class="lead" style="margin-bottom:16px;">
-            Phase 3 completes the vision. The rear of the building expands into a
-            full dining, social, and event destination — anchored by a covered
-            outdoor stadium court that positions Maine Padel Club as a regional
-            venue for tournaments and community events.
-          </p>
-          <p class="lead">
-            This phase transforms the club from a fitness facility into a
-            destination — a place Portland comes to eat, drink, watch, and compete.
-          </p>
-        </div>
-        <div>
-          <ul class="checks">
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Full-service restaurant</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Lounge &amp; social space</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Outdoor terrace</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Covered outdoor mini stadium court</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Spectator seating for tournaments &amp; events</li>
-            <li><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Private event &amp; corporate booking space</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 08 COMMUNITY IMPACT ────────────────────────── -->
-  <div class="slide bg-b" data-n="7">
+  <!-- ── 17 FOR PORTLAND ────────────────────────────── -->
+  <div class="slide bg-c">
     <div class="wrap center">
       <div class="eyebrow">Impact</div>
       <h2>For Portland</h2>
       <div class="rule rule-c"></div>
-      <p class="lead" style="text-align:center;max-width:520px;">
-        Maine Padel Club is designed to contribute to Portland's economy,
-        community health, and identity as a world-class city.
+      <p class="lead" style="text-align:center;max-width:540px;">
+        Maine Padel Club would add a new sport to the city and bring activity to
+        its business park, all year round.
       </p>
-      <div class="three-col" style="margin-top:36px;max-width:800px;">
+      <div class="three-col" style="margin-top:36px;max-width:860px;">
         <div class="card">
-          <div class="card-lbl">Jobs Created</div>
-          <div class="card-val">30<sup>+</sup></div>
-          <div class="card-sub">Full &amp; part-time positions across all phases</div>
+          <div class="card-lbl">A first for Maine</div>
+          <div class="card-val sm">First courts</div>
+          <div class="card-sub">The state's first padel courts, in the City's own business park</div>
         </div>
         <div class="card">
-          <div class="card-lbl">Annual Members</div>
-          <div class="card-val">500<sup>+</sup></div>
-          <div class="card-sub">Projected members at full buildout</div>
+          <div class="card-lbl">Every season</div>
+          <div class="card-val sm">Year-round</div>
+          <div class="card-sub">Covered and indoor courts for play in any weather</div>
         </div>
         <div class="card">
-          <div class="card-lbl">Regional Draw</div>
-          <div class="card-val" style="font-size:22px;line-height:1.3;">NH · VT<br>MA</div>
-          <div class="card-sub">Tournament visitors from across New England</div>
+          <div class="card-lbl">Regional draw</div>
+          <div class="card-val sm">100 miles</div>
+          <div class="card-sub">To the nearest padel clubs, around Boston</div>
         </div>
       </div>
-      <div class="pills" style="justify-content:center;margin-top:28px;max-width:700px;">
-        <div class="pill"><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Youth &amp; school programs</div>
-        <div class="pill"><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Corporate wellness partnerships</div>
-        <div class="pill"><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Tourism &amp; destination draw</div>
-        <div class="pill"><div class="chk"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Regional tournament hosting</div>
+      <div class="pills" style="justify-content:center;max-width:720px;">
+        <div class="pill">Lessons and clinics</div>
+        <div class="pill">Local jobs</div>
+        <div class="pill">Tournaments and events</div>
+        <div class="pill">Beside the trail network</div>
       </div>
     </div>
   </div>
 
-  <!-- ── 09 CLOSING ─────────────────────────────────── -->
-  <div class="slide bg-a" data-n="8">
+  <!-- ── 18 CLOSING ─────────────────────────────────── -->
+  <div class="slide bg-a">
     <div class="center wrap" style="max-width:720px;">
-      <div class="eyebrow">Get Involved</div>
+      <div class="eyebrow">Next Steps</div>
       <h2>Let's Build This<br>Together</h2>
       <div class="rule rule-c"></div>
-      <p class="lead" style="text-align:center;max-width:460px;">
-        We're seeking partners — city stakeholders, site partners, and investors —
-        who share our vision for what Portland can become.
+      <p class="lead" style="text-align:center;max-width:480px;">
+        We welcome the City's guidance on the items above, and we would be glad
+        to walk through the plans in person.
       </p>
       <div class="cg" style="text-align:left;">
         <div class="cg-lbl">Project</div>
-        <div class="cg-val">Maine Padel Club · Portland, Maine</div>
+        <div class="cg-val">Maine Padel Club · Unit 3, Portland Technology Park</div>
         <div class="cg-lbl">Contact</div>
         <div class="cg-val">William Graham · Club Director</div>
         <div class="cg-lbl">Email</div>
@@ -609,7 +1086,392 @@
   </button>
 </nav>
 
+<div class="lightbox" id="lb" hidden>
+  <span class="lb-close">Click anywhere to close</span>
+  <div class="lb-body"></div>
+</div>
+
 <script>
+  // ── Site layouts. Units are feet and north is up. The lot outline and the pipeline easement
+  //    are measured from the Unit 3 site plan; everything inside the lot is the current concept.
+  const INK = '#15171A', MUTED = '#565B66', GHOST = '#A39E92', COURT = '#2E6BE6', EASE = '#8a5a4e';
+  const PARCEL  = 'M205.6 9L302.3 41.3L302.3 336.1L255.1 370.6L129 387.8L127.5 255.1L67.5 213.8L8.3 108.8L57 30L66 49.5L182.3 49.5Z';
+  // The I-M zone's 15 ft setback from the street, sides and rear: the lot outline moved in by 15 ft.
+  const SETBACK = 'M212.5 27.1L287.3 52.1L287.3 328.5L249.3 356.3L143.8 370.6L142.4 247.2L78.9 203.4L25.7 109.1L55.1 61.6L56.4 64.5L191 64.5Z';
+  const ROAD    = 'M58 -40C54 -12 48 8 41.7 20.5L-7 99.3C-22 122 -52 132 -62 134';
+  const TREES = [[22.4,120.8],[42.8,119.6],[64.8,125.1],[65.9,140.5],[99.1,141.3],[116,144],[41.6,146.7],[45.1,168.3],[67.8,167.2],[91.8,169.9],[115.5,170],[66.3,197],[88.3,196.2],[113.5,200],[89.1,220.2],[112.5,228],[135.3,247.2],[119.9,246.4],[138,269.3],[141.1,304.1],[136.5,322.6],[139.2,356.6]];
+  const DIMS = [[186,24.8,'40 ft',0],[256.8,16.6,'101 ft',0],[124.2,42,'112 ft',0],[76,36,'24 ft',0],[24,97,'100 ft',-58],[27,168,'100 ft',0],[88,244,'81 ft',0],[115,322,'133 ft',0],[192,393,'120 ft',0],[291,363,'60 ft',0],[311,190,'290 ft',90]];
+
+  const BASE = [-227.15, -50.48, 771.2, 550.2];      // extent of the base map, in the same feet
+  const COMPARE = [-28, -18, 528, 430];              // frame shared by the park's plan and ours when shown side by side
+  // West edge of the 100 ft pipeline easement. It leans slightly west toward the south.
+  const easeX = y => 266.6 - 0.0092 * y;
+  const EASE_W = 101.7;
+
+  // The concept layout. Everything built stays west of the easement.
+  const PARK   = { x: 69.3, y: 59.5, n: 21, bay: 9, stall: 18, aisle: 24, walk: 8 };   // two rows of stalls, then a walk
+  const ACCESS = PARK.x + 12 * PARK.bay;                             // two accessible stalls and their shared aisle
+  const THROAT = [30, 61], ELBOW = 62;                               // driveway mouth at the road edge, and where it meets the aisle
+  const HALL   = { x: 125, y: PARK.y + 2 * PARK.stall + PARK.aisle + PARK.walk, w: 128, d: 100 };   // court hall
+  const FRONT  = 18;                                                 // heated front strip inside the north wall
+  const DOOR   = { x: HALL.x + 58, w: 12 };                          // entrance, centered on the north wall
+  const COURTS = [0, 1, 2].map(i => ({ x: HALL.x + 5.5 + i * 42, y: HALL.y + FRONT + 11 }));
+  const BUILD  = { x: 153, y: HALL.y + HALL.d, w: HALL.x + HALL.w - 153, d: 50 };   // Phase 3 build-out
+  const STAD   = { x: 158, y: BUILD.y + BUILD.d + 14, w: 88.6, d: 45.8 };          // show court and its seating
+  const PILOT  = { x: STAD.x + 10.9, y: STAD.y + 2.2 };              // Phase 1 court, later the show court
+  const BIKES  = { x: HALL.x - 15, y: HALL.y + 1, w: 12, d: 7 };     // four hoops, eight bicycles
+
+  function court(x, y, w, h, s = 1) {
+    const tall = h > w;
+    const net = tall ? `M${x} ${y + h / 2}H${x + w}` : `M${x + w / 2} ${y}V${y + h}`;
+    const service = tall
+      ? `M${x} ${y + 10}H${x + w}M${x} ${y + h - 10}H${x + w}M${x + w / 2} ${y + 10}V${y + h - 10}`
+      : `M${x + 10} ${y}V${y + h}M${x + w - 10} ${y}V${y + h}M${x + 10} ${y + h / 2}H${x + w - 10}`;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${s}" fill="${COURT}" stroke="${INK}" stroke-width="${1.3 * s}"/>`
+      + `<path d="${net}" stroke="#fff" stroke-width="${1.1 * s}" fill="none"/>`
+      + `<path d="${service}" stroke="#fff" stroke-width="${.6 * s}" stroke-dasharray="${2.4 * s} ${1.6 * s}" fill="none"/>`;
+  }
+
+  function stalls(x, y, n, depth) {
+    let lines = '';
+    for (let i = 1; i < n; i++) lines += `M${(x + i * PARK.bay).toFixed(1)} ${y}V${y + depth}`;
+    return `<rect x="${x}" y="${y}" width="${n * PARK.bay}" height="${depth}" fill="#E7E1D2" stroke="#8D929C" stroke-width=".5"/>`
+      + `<path d="${lines}" stroke="#8D929C" stroke-width=".4" fill="none"/>`;
+  }
+
+  function accessible(x, y, depth) {
+    const bay = PARK.bay;
+    const hatch = [0, 1, 2, 3].map(k => `M${x + bay} ${y + 1 + 4 * k}L${x + 2 * bay} ${y + 5 + 4 * k}`).join('');
+    return [0, 2].map(i => `<rect x="${x + i * bay}" y="${y}" width="${bay}" height="${depth}" fill="#C6D6F5" stroke="#8D929C" stroke-width=".4"/>`).join('')
+      + `<rect x="${x + bay}" y="${y}" width="${bay}" height="${depth}" fill="#F5F2EA" stroke="#8D929C" stroke-width=".4"/>`
+      + `<path d="${hatch}" stroke="#5B7FCB" stroke-width=".5" fill="none"/>`;
+  }
+
+  function label(x, y, text, o = {}) {
+    return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 6.5}" fill="${o.fill || MUTED}"`
+      + ` letter-spacing="${o.spacing ?? 0.5}"${o.bold ? ' font-weight="600"' : ''}`
+      + `${o.rotate ? ` transform="rotate(${o.rotate} ${x} ${y})"` : ''}>${text}</text>`;
+  }
+
+  // phase: 1, 2 or 3. mini: thumbnail without notes. full: every phase drawn as built.
+  // base: drawn over the park's site plan instead of the plain background.
+  function sitePlan(phase, { mini = false, base = false, full = false, frame = null, marks = null } = {}) {
+    // Work from an earlier phase is faded, work from a later one is a dashed outline.
+    const layer = (p, solid, outline) => !full && p > phase
+      ? `<g fill="none" stroke="${GHOST}" stroke-width="1" stroke-dasharray="4 3">${outline}</g>`
+      : `<g${!full && p < phase ? ' opacity=".45"' : ''}>${solid}</g>`;
+    const rect = (r, extra = '') => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.d}"${extra}/>`;
+
+    const P = PARK, rowW = P.n * P.bay;
+    const yAisle = P.y + P.stall, ySouth = yAisle + P.aisle, yWalk = ySouth + P.stall, yMid = yAisle + P.aisle / 2;
+    const xEnd = P.x + rowW + 5.7;                       // the paved drive stops short of the easement
+    // It enters where the park's 2018 plan has its driveway, then turns east along the parking court.
+    const ux = ELBOW - THROAT[0], uy = yMid - THROAT[1], ul = Math.hypot(ux, uy);
+    const ox = -uy / ul * P.aisle / 2, oy = ux / ul * P.aisle / 2;
+    const edge = (sx, sy, y) => `${(sx + (y - sy) * ux / uy).toFixed(1)} ${y}`;
+    const drive = `M${(THROAT[0] - ox).toFixed(1)} ${(THROAT[1] - oy).toFixed(1)}L${edge(THROAT[0] - ox, THROAT[1] - oy, yAisle)}H${xEnd}V${ySouth}`
+      + `H${edge(THROAT[0] + ox, THROAT[1] + oy, ySouth).split(' ')[0]}L${(THROAT[0] + ox).toFixed(1)} ${(THROAT[1] + oy).toFixed(1)}Z`;
+    // Not built by this project: where the drive could carry on to the trailhead parking the park's plan shows.
+    const onward = `<rect x="${xEnd}" y="${yAisle}" width="${(base ? 404 : 344) - xEnd}" height="${P.aisle}" fill="#C4BDA9" fill-opacity=".3" stroke="${INK}" stroke-width=".7" stroke-dasharray="4 3"/>`;
+    const hx2 = HALL.x + HALL.w, strip = HALL.y + FRONT;
+
+    const phase2 = layer(2,
+      onward + `<path d="${drive}" fill="#C4BDA9"/>`
+      + `<path d="M${THROAT[0]} ${THROAT[1]}L${ELBOW} ${yMid}H${xEnd}" stroke="#F5F2EA" stroke-width=".9" stroke-dasharray="5 4" fill="none"/>`
+      + stalls(P.x, P.y, P.n, P.stall) + stalls(P.x, ySouth, P.n, P.stall) + accessible(ACCESS, ySouth, P.stall)
+      + `<rect x="${P.x}" y="${yWalk}" width="${rowW}" height="${P.walk}" fill="#EFEBE0" stroke="#8D929C" stroke-width=".4"/>`
+      + rect(BIKES, ` fill="#EFEBE0" stroke="#8D929C" stroke-width=".4"`)
+      + `<path d="${[0, 1, 2, 3].map(i => `M${BIKES.x + 1.5 + i * 3} ${BIKES.y + 1.5}v4`).join('')}" stroke="${INK}" stroke-width=".7" fill="none"/>`
+      + rect(HALL, ` fill="#E6E1D2"`)
+      + `<rect x="${HALL.x}" y="${HALL.y}" width="${HALL.w}" height="${FRONT}" fill="#D6CFBA"/>`
+      + `<path d="M${HALL.x} ${strip}H${hx2}M${HALL.x + 72} ${HALL.y}V${strip}" stroke="${INK}" stroke-width=".6" fill="none"/>`
+      + COURTS.map(c => court(c.x, c.y, 33, 66)).join('')
+      + rect(HALL, ` fill="none" stroke="${INK}" stroke-width="1.4"`)
+      + `<path d="M${HALL.x + 8} ${HALL.y}H${HALL.x + 50}M${DOOR.x} ${HALL.y}H${DOOR.x + DOOR.w}" stroke="${COURT}" stroke-width="2.6" fill="none"/>`,
+      `<path d="${drive}"/>`
+      + `<rect x="${P.x}" y="${P.y}" width="${rowW}" height="${P.stall}"/><rect x="${P.x}" y="${ySouth}" width="${rowW}" height="${P.stall}"/>`
+      + rect(HALL) + COURTS.map(c => `<rect x="${c.x}" y="${c.y}" width="33" height="66"/>`).join(''));
+
+    const by2 = BUILD.y + BUILD.d, sx2 = STAD.x + STAD.w;
+    const terrace = { x: BUILD.x, y: by2, w: BUILD.w, d: STAD.y - by2 };
+    const steps = [3.6, 7.2].map(i => `M${STAD.x + i} ${STAD.y}V${STAD.y + STAD.d - i}H${sx2 - i}V${STAD.y}`).join('');
+    const phase3 = layer(3,
+      rect(terrace, ` fill="#E9E3D2" stroke="#8D929C" stroke-width=".5"`)
+      + rect(BUILD, ` fill="#D5CFBD" stroke="${INK}" stroke-width="1.4"`)
+      + rect(STAD, ` fill="#BFB9AB" stroke="${INK}" stroke-width="1"`)
+      + `<path d="${steps}" fill="none" stroke="#8D897D" stroke-width=".5"/>`,
+      rect(BUILD) + rect(STAD));
+
+    // The Phase 1 court stays through Phase 2 and becomes the show court in Phase 3.
+    const pilot = court(PILOT.x, PILOT.y, 66, 33)
+      + `<rect x="${PILOT.x - 3}" y="${PILOT.y - 3}" width="72" height="39" fill="none" stroke="${INK}" stroke-width=".8" stroke-dasharray="3 2"/>`;
+    const pilotLayer = phase === 2 && !full ? `<g opacity=".45">${pilot}</g>` : pilot;
+
+    const k = frame ? 1.4 : base ? 1.7 : 1;              // the base map shows a wider area, so its notes are larger
+    const pilotC = [PILOT.x + 33, PILOT.y + 16.5], hallC = [COURTS[1].x + 16.5, COURTS[1].y + 14];
+    marks = marks ? marks({ hallC, yMid }) : full ? [[...hallC, 1], [BUILD.x + BUILD.w / 2, BUILD.y + BUILD.d / 2, 2], [...pilotC, 3], [120, yMid, 4]]
+      : phase === 1 ? [[...pilotC, 1]]
+      : phase === 2 ? [[...hallC, 1], [DOOR.x + DOOR.w / 2, HALL.y + FRONT / 2, 2], [120, yMid, 3], [52, 50, 4]]
+      : [[BUILD.x + 14, BUILD.y + 14, 1], [hx2 - 14, terrace.y + terrace.d / 2, 2], [...pilotC, 3]];
+
+    let notes = '';
+    if (!mini) {
+      const built = phase >= 2 || full;
+      if (!base) {
+        notes += DIMS.map(([x, y, t, r]) => label(x, y, t, { rotate: r, size: 6 })).join('');
+        notes += label(17.5, 61, 'TECHNOLOGY PARK DR', { rotate: -58.3, size: 5.6, fill: '#8D929C', spacing: 0.8 });
+      }
+      notes += label(284, base ? 214 : 190, 'PIPELINE EASEMENT', { rotate: 90, size: 5.6 * k, fill: EASE, spacing: 1 });
+      if (built) {
+        const at = d => [THROAT[0] - d * ux / ul, THROAT[1] - d * uy / ul];
+        const [s0, s1, tip, back] = [22, 7, 0.5, 7].map(at);
+        const wing = w => `${(back[0] - w * uy / ul).toFixed(1)} ${(back[1] + w * ux / ul).toFixed(1)}`;
+        notes += `<path d="M${s0.map(v => v.toFixed(1)).join(' ')}L${s1.map(v => v.toFixed(1)).join(' ')}" stroke="${INK}" stroke-width="${k}" fill="none"/>`
+          + `<path d="M${tip.map(v => v.toFixed(1)).join(' ')}L${wing(3.4)}L${wing(-3.4)}Z" fill="${INK}"/>`;
+        if (!frame) notes += base
+          ? label(307, yMid + 2.5, 'TO TRAILHEAD PARKING', { size: 7, fill: INK, spacing: 0.6, anchor: 'start' })
+          : label(306, yMid + 1.4, 'TO TRAILHEAD', { size: 4, fill: INK, spacing: 0.6, anchor: 'start' });
+        notes += `<path d="M${DOOR.x + DOOR.w / 2 - 3} ${HALL.y - 6}h6l-3 4.4z" fill="${INK}"/>`;
+      }
+      if (built && !base) {
+        notes += COURTS.map((c, i) =>
+          label(c.x + 16.5, c.y + 44, 'COURT 0' + (i + 1), { rotate: -90, size: 5, fill: phase === 2 ? '#fff' : 'rgba(255,255,255,.7)', spacing: 1.1, bold: true })).join('');
+        notes += label(HALL.x + 29, HALL.y + 11, 'BAR', { size: 5, fill: INK, spacing: 1.2 });
+        notes += label(HALL.x + 100, HALL.y + 11, 'LOCKERS', { size: 5, fill: INK, spacing: 1.2 });
+        notes += label(BIKES.x - 2, BIKES.y + 5.2, 'BIKES', { size: 4.4, anchor: 'end', spacing: 0.8 });
+      }
+      if (!built) notes += label(HALL.x + HALL.w / 2, HALL.y + 12, 'PHASE 2', { size: 6, fill: '#8D929C', spacing: 1.2 });
+      if (!base) {
+        if (phase === 3) {
+          notes += label(BUILD.x + BUILD.w / 2, BUILD.y + 35, 'RESTAURANT + LOUNGE', { size: 5.6, fill: INK, spacing: 1 });
+          notes += label(BUILD.x + BUILD.w / 2 - 6, terrace.y + terrace.d / 2 + 1.8, 'TERRACE', { size: 5, fill: INK, spacing: 1.2 });
+        } else {
+          notes += label(BUILD.x + BUILD.w / 2, BUILD.y + BUILD.d / 2 + 2, 'PHASE 3', { size: 6, fill: '#8D929C', spacing: 1.2 });
+        }
+        notes += label(pilotC[0], STAD.y + STAD.d + 8.5, phase === 3 ? 'SHOW COURT' : 'TEMPORARY COURT', { size: 6, fill: phase === 2 ? '#8D929C' : INK, spacing: 1.2, bold: phase !== 2 });
+        if (phase === 1) notes += label(pilotC[0], STAD.y + STAD.d + 16, '(INDICATIVE LOCATION)', { size: 5.2, spacing: 0.8 });
+      }
+      notes += marks.map(m => marker(m, k)).join('');
+      if (!base) {
+        notes += `<g transform="translate(326 6)"><circle r="10" fill="#F5F2EA" stroke="${INK}" stroke-width=".8"/><path d="M0 -7.5L2.6 4.2L0 2L-2.6 4.2Z" fill="${INK}"/>`
+          + `<text y="-12.5" text-anchor="middle" font-size="6" font-weight="600" fill="${INK}">N</text></g>`;
+        notes += `<g transform="translate(-16 398)"><rect width="120" height="3" y="-3" fill="#F5F2EA" stroke="${INK}" stroke-width=".5"/>`
+          + `<rect width="30" height="3" y="-3" fill="${INK}"/><rect x="60" width="30" height="3" y="-3" fill="${INK}"/>`
+          + label(0, 9, '0', { size: 5 }) + label(60, 9, '60′', { size: 5 }) + label(120, 9, '120′', { size: 5 }) + `</g>`;
+      }
+    }
+
+    // Frame: the plain sheet shows the lot alone, the base map shows the whole park plan around it.
+    const [bx, by, bw, bh] = base ? BASE : [-28, -18, 372, 430];
+    const [vx, vy, vw, vh] = frame || [bx, by, bw, bh];
+    const y0 = by, y1 = by + bh;
+    const tintE = base ? [easeX(y0) + EASE_W, easeX(y1) + EASE_W] : [bx + bw, bx + bw];
+    const tint = `<path d="M${easeX(y0)} ${y0}L${tintE[0]} ${y0}L${tintE[1]} ${y1}L${easeX(y1)} ${y1}Z" fill="#C8341B" opacity="${base ? .07 : .05}"/>`;
+    const ground = base
+      ? `<image href="/concept-assets/site-plan.jpg" x="${bx}" y="${by}" width="${bw}" height="${bh}" preserveAspectRatio="none"/>`
+        // Two patches hide leftovers of the earlier layout that sit outside the lot.
+        + `<rect x="302" y="83.6" width="15" height="24.4" fill="#fff"/><rect x="72" y="327.5" width="56" height="42" fill="#fff"/>`
+      : `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#ECE8DC"/>`
+        + `<path d="${ROAD}" fill="none" stroke="#DDD8CA" stroke-width="24" stroke-linecap="round"/>`
+        + `<path d="${ROAD}" fill="none" stroke="#F5F2EA" stroke-width=".8" stroke-dasharray="6 5"/>`;
+
+    return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono',ui-monospace,monospace" role="img"`
+      + ` aria-label="Site layout of Unit 3 ${full ? 'at full build' : 'for phase ' + phase}">`
+      + ground
+      + `<path d="${PARCEL}" fill="#F5F2EA"/>`
+      + (mini ? '' : tint)
+      + `<g fill="#6E8A57" opacity=".5">${TREES.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6"/>`).join('')}</g>`
+      + `<path d="${SETBACK}" fill="none" stroke="#C8341B" stroke-width=".6" stroke-dasharray="4 3" opacity=".7"/>`
+      + phase2 + phase3 + pilotLayer
+      + `<path d="${PARCEL}" fill="none" stroke="#D8382E" stroke-width="${mini ? 3 : base ? 3.2 : 2.2}" stroke-linejoin="round"/>`
+      + (mini ? '' : `<path d="M${easeX(y0)} ${y0}L${easeX(y1)} ${y1}" stroke="${EASE}" stroke-width="${.9 * k}" stroke-dasharray="8 3 1.5 3" fill="none"/>`)
+      + notes
+      + `</svg>`;
+  }
+
+  const marker = ([x, y, n], k = 1.7) =>
+    `<circle cx="${x}" cy="${y}" r="${8 * k}" fill="#c8a96e" stroke="#192e23" stroke-width="${k}"/>`
+    + `<text x="${x}" y="${y + 3.3 * k}" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="${9.5 * k}" font-weight="700" fill="#192e23">${n}</text>`;
+
+  // The park's 2018 site plan (sheet C-02), cropped to the comparison frame, with Unit 3 outlined.
+  function parkPlan() {
+    const [vx, vy, vw, vh] = COMPARE;
+    return `<svg viewBox="${COMPARE.join(' ')}" xmlns="http://www.w3.org/2000/svg" role="img"`
+      + ` aria-label="The park's 2018 site plan for Unit 3: a 10,000 square foot building in the north half, a drive along its south side that continues across the pipeline easement to the trailhead parking, and 31 parking spaces south of the drive">`
+      + `<image href="/concept-assets/park-plan-2018.png" x="${vx}" y="${vy}" width="${vw}" height="${vh}" preserveAspectRatio="none"/>`
+      + `<path d="${PARCEL}" fill="#D8382E" fill-opacity=".04" stroke="#D8382E" stroke-width="2.6" stroke-linejoin="round"/>`
+      + [[151, 115, 1], [318, 186, 2], [231, 280, 3], [418, 131, 4]].map(m => marker(m, 1.4)).join('')
+      + `</svg>`;
+  }
+
+  document.querySelectorAll('[data-plan]').forEach(el => {
+    const full = el.dataset.plan === 'full';
+    el.insertAdjacentHTML('afterbegin', sitePlan(full ? 3 : Number(el.dataset.plan),
+      { mini: el.classList.contains('mini'), base: 'base' in el.dataset, full }));
+  });
+
+  // ── Old plan / new plan switch. Both drawings share one frame, so they swap in place.
+  const SWITCH = { old: ['2018 park plan', 'Park site plan · 2018'], new: ['This proposal', 'This proposal · full build'] };
+  document.querySelectorAll('[data-toggle]').forEach(sheet => {
+    sheet.insertAdjacentHTML('afterbegin', parkPlan() + sitePlan(3, {
+      base: true, full: true, frame: COMPARE,
+      marks: ({ hallC, yMid }) => [[...hallC, 1], [318, yMid, 2], [150, yMid, 3], [418, 131, 4]],
+    }));
+    const [oldSvg, newSvg] = sheet.querySelectorAll(':scope > svg');
+    oldSvg.dataset.view = 'old';
+    newSvg.dataset.view = 'new';
+    const slide = sheet.closest('.slide');
+    sheet.show = which => {
+      sheet.dataset.toggle = which;
+      sheet.querySelectorAll(':scope > svg').forEach(svg => svg.classList.toggle('on', svg.dataset.view === which));
+      slide.querySelectorAll('[data-show]').forEach(b => {
+        b.classList.toggle('on', b.dataset.show === which);
+        b.setAttribute('aria-pressed', b.dataset.show === which);
+      });
+      slide.querySelectorAll('[data-for]').forEach(el => el.setAttribute('aria-hidden', el.dataset.for !== which));
+      sheet.querySelector('[data-tag]').textContent = SWITCH[which][1];
+    };
+    slide.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => sheet.show(b.dataset.show)));
+    sheet.show('old');
+  });
+
+  // ── Court hall drawings, from the same figures as the building model. Units are feet.
+  const HB = { len: 128, span: 100, eave: 26, rise: 2 / 12, bays: 5, strip: 18, stripH: 10, south: 5 };
+  const WOOD = '#A9825C', STEEL = '#A83E30', LINE = '#8D929C';
+
+  function dimH(x0, x1, y, text) {
+    return `<path d="M${x0} ${y}H${x1}M${x0} ${y - 1.1}V${y + 1.1}M${x1} ${y - 1.1}V${y + 1.1}" stroke="${MUTED}" stroke-width=".28" fill="none"/>`
+      + label((x0 + x1) / 2, y - 1.2, text, { size: 2.5, spacing: 0.15 });
+  }
+  function dimV(x, y0, y1, text) {
+    return `<path d="M${x} ${y0}V${y1}M${x - 1.1} ${y0}H${x + 1.1}M${x - 1.1} ${y1}H${x + 1.1}" stroke="${MUTED}" stroke-width=".28" fill="none"/>`
+      + label(x - 1.2, (y0 + y1) / 2, text, { size: 2.5, spacing: 0.15, rotate: -90 });
+  }
+
+  // Floor plan, north up. Positions along a wall are measured from its west or south end.
+  function hallPlan() {
+    const L = HB.len, W = HB.span, S = HB.strip, top = S + 11;        // top: north end of the courts
+    const solid = (len, holes) => {
+      const out = []; let a = 0;
+      holes.slice().sort((p, q) => p[0] - q[0]).forEach(([h0, h1]) => { if (h0 > a) out.push([a, h0]); a = Math.max(a, h1); });
+      if (a < len) out.push([a, len]);
+      return out;
+    };
+    const runH = (y, holes) => solid(L, holes).map(([a, b]) => `M${a} ${y}H${b}`).join('');
+    const runV = (x, holes, from = 0) => solid(W, holes.concat([[0, from]])).map(([a, b]) => `M${x} ${W - a}V${W - b}`).join('');
+
+    const outer = runH(0, [[8, 50], [58, 70]]) + runH(W, [[41.5, 44.5], [83.5, 86.5]])
+      + runV(0, [[1.5, 4.5], [71.5, 81.5]]) + runV(L, [[1.5, 4.5], [75, 78]]);
+    const inner = runH(S, [[12, 54], [60, 68], [79, 82], [105, 108], [123.5, 126.5]])
+      + [[10, 1], [72, 0], [88, 1], [98, 0], [112, 1], [122, 0]].map(([x, door]) => runV(x, door ? [[84, 87]] : [], W - S)).join('');
+    const glass = `M8 0H50M58 0H70M12 ${S}H54`;
+    const doors = `M41.5 ${W}H44.5M83.5 ${W}H86.5M0 ${W - 1.5}V${W - 4.5}M${L} ${W - 1.5}V${W - 4.5}M${L} ${W - 75}V${W - 78}`;
+
+    const frames = Array.from({ length: HB.bays + 1 }, (_, i) => i * L / HB.bays);
+    const cols = frames.map(x => {
+      const cx = Math.min(Math.max(x, 0.9), L - 0.9) - 0.9;
+      return `<rect x="${cx}" y=".5" width="1.8" height="2.4"/><rect x="${cx}" y="${W - 2.9}" width="1.8" height="2.4"/>`;
+    }).join('');
+    const box = ([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+    const wood = [[36, 7, 18, 2.5], [54.05, 7, 2.45, 7], [36, .3, 18, 1.4], [16, 13.5, 2.5, 2.5], [24, 13.5, 2.5, 2.5], [32, 13.5, 2.5, 2.5], [77, 4, 1.5, 9], [103, 4, 1.5, 9]];
+    const lockers = [[72.4, 2.5, 1.6, 9.5], [98.4, 2.5, 1.6, 9.5]];
+    const cx = i => 5.5 + i * 42;
+    const room = (x, y, t, o = {}) => label(x, y, t, { size: 2.2, fill: INK, spacing: 0.25, ...o });
+
+    return `<svg viewBox="-27 -21 180 135" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono',ui-monospace,monospace" role="img"`
+      + ` aria-label="Floor plan of the court hall: three padel courts side by side, with a bar, entrance and locker rooms along the north wall">`
+      + `<rect x="-27" y="-21" width="180" height="135" fill="#ECE8DC"/>`
+      + `<rect x="-27" y="-8" width="160.3" height="8" fill="#F5F2EA" stroke="${LINE}" stroke-width=".3"/>`
+      + `<rect x="56" y="-5" width="16" height="5" fill="none" stroke="${INK}" stroke-width=".3" stroke-dasharray="1.2 .8"/>`
+      + `<rect width="${L}" height="${W}" fill="#E6E1D2"/><rect width="${L}" height="${S}" fill="#D6CFBA"/>`
+      + [0, 1, 2].map(i => court(cx(i), top, 33, 66, 0.42)).join('')
+      + `<g fill="${STEEL}">${cols}</g>`
+      + `<g fill="${WOOD}">${wood.map(box).join('')}</g><g fill="#9A9EA6">${lockers.map(box).join('')}</g>`
+      + `<path d="${inner}" stroke="${INK}" stroke-width=".5" fill="none"/>`
+      + `<path d="${outer}" stroke="${INK}" stroke-width="1.2" stroke-linecap="square" fill="none"/>`
+      + `<path d="${glass}" stroke="${COURT}" stroke-width=".8" fill="none"/>`
+      + `<path d="${doors}" stroke="${LINE}" stroke-width=".5" fill="none"/>`
+      + `<path d="M0 ${W - 71.5}V${W - 81.5}" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 .9" fill="none"/>`
+      // rooms
+      + [0, 1, 2].map(i => label(cx(i) + 16.5, top + 5.2, 'COURT ' + (i + 1), { size: 3.4, fill: '#fff', spacing: 0.8, bold: true })
+          + label(cx(i) + 16.5, top + 8.7, '33′ × 66′', { size: 2.3, fill: 'rgba(255,255,255,.85)', spacing: 0.3 })).join('')
+      + label(64, S + 6.6, 'CONCOURSE', { size: 2.6, fill: INK, spacing: 1.4 })
+      + room(5, 12, 'STORE', { rotate: -90 }) + room(23, 7.5, 'LOUNGE') + room(45, 5.3, 'BAR + FRONT DESK', { size: 1.9 })
+      + room(64.5, 8, 'ENTRY') + room(81.5, 15.5, 'WOMEN') + room(93, 8, 'WC') + room(107.5, 15.5, 'MEN') + room(117, 8, 'WC')
+      + room(125.6, 9, 'UTILITY', { rotate: -90, size: 1.9 })
+      // openings
+      + label(64, -10.4, 'ENTRANCE · 12′ STOREFRONT UNDER A CANOPY', { size: 2.2, fill: INK, spacing: 0.3 })
+      + label(-14, -3, 'WALK · 8′', { size: 2, spacing: 0.4 }) + label(118, -10.4, 'PARKING COURT', { size: 2, spacing: 0.6 })
+      + label(29, -1.6, 'BAR WINDOWS · 42′', { size: 2.2, spacing: 0.3 })
+      + label(-1.6, W - 76.5, 'OVERHEAD DOOR 10′ × 12′', { size: 2.1, spacing: 0.25, rotate: -90 })
+      + [[43, W + 3.2], [85, W + 3.2]].map(([x, y]) => label(x, y, 'EXIT', { size: 2, spacing: 0.4 })).join('')
+      + label(-1.6, W - 3, 'EXIT', { size: 2, spacing: 0.4, rotate: -90 })
+      + label(L + 3.2, W - 3, 'EXIT', { size: 2, spacing: 0.4, rotate: -90 }) + label(L + 3.2, W - 76.5, 'EXIT', { size: 2, spacing: 0.4, rotate: -90 })
+      // dimensions
+      + [[0, 5.5, '5′-6″'], [5.5, 38.5, '33′'], [38.5, 47.5, '9′'], [47.5, 80.5, '33′'], [80.5, 89.5, '9′'], [89.5, 122.5, '33′'], [122.5, 128, '5′-6″']]
+          .map(([a, b, t]) => dimH(a, b, W + 7.2, t)).join('')
+      + dimH(0, L, W + 11.8, '128′-0″ · five bays of about 25′-7″')
+      + [[0, S, '18′'], [S, top, '11′'], [top, top + 66, '66′'], [top + 66, W, '5′']].map(([a, b, t]) => dimV(L + 10, a, b, t)).join('')
+      + dimV(-10, 0, W, '100′-0″ clear span')
+      + `<g transform="translate(145.5 107.5)"><circle r="5" fill="#F5F2EA" stroke="${INK}" stroke-width=".4"/><path d="M0 -3.8L1.4 2.2L0 1L-1.4 2.2Z" fill="${INK}"/>`
+      + `<text y="-6.2" text-anchor="middle" font-size="3" font-weight="600" fill="${INK}">N</text></g>`
+      + `</svg>`;
+  }
+
+  // Cross-section looking west: south is on the left, north on the right.
+  function hallSection() {
+    const W = HB.span, E = HB.eave, S = HB.strip, g = 0.75;
+    const roofZ = y => E + Math.min(y, W - y) * HB.rise;
+    const depth = d => d <= 4 ? 3.33 : d <= 16 ? 3.33 - (d - 4) / 12 * 1.33 : 2;
+    const top = y => roofZ(y) - 0.75, under = y => top(y) - depth(Math.min(y, W - y));
+    const ridge = roofZ(W / 2), c0 = HB.south, c1 = c0 + 66, net = c0 + 33, wall = W - S;
+    const ftIn = v => { const i = Math.round(v * 12); return `${Math.floor(i / 12)}′-${i % 12}″`; };
+    const pt = (y, z) => `${y} ${-z}`;
+    const frame = [[g, 0], [g + 1, 0], [g + 3.33, under(g + 3.33)], [16, under(16)], [W / 2, under(W / 2)], [W - 16, under(W - 16)],
+      [W - g - 3.33, under(W - g - 3.33)], [W - g - 1, 0], [W - g, 0], [W - g, top(W - g)], [W / 2, top(W / 2)], [g, top(g)]];
+    const up = (y, z0, z1, text, side = -1) =>
+      `<path d="M${pt(y, z0)}V${-z1}M${y - 1.1} ${-z0}H${y + 1.1}M${y - 1.1} ${-z1}H${y + 1.1}" stroke="${MUTED}" stroke-width=".28" fill="none"/>`
+      + label(y + side * 1.2 + (side > 0 ? 2 : 0), -(z0 + z1) / 2, text, { size: 2.5, spacing: 0.15, rotate: -90 });
+    const person = y => `<g stroke="${INK}" stroke-width=".45" stroke-linecap="round" fill="none"><circle cx="${y}" cy="-5.35" r=".55" fill="${INK}" stroke="none"/>`
+      + `<path d="M${y} -4.7V-2.4M${y} -2.4L${y - .7} 0M${y} -2.4L${y + .7} 0M${y - .9} -3.3L${y} -4.2L${y + .9} -3.3"/></g>`;
+
+    return `<svg viewBox="-17 -43 134 55" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono',ui-monospace,monospace" role="img"`
+      + ` aria-label="Cross-section of the court hall: a 100 foot clear span with a 26 foot eave and a ridge about 34 feet high, the court under the higher part of the roof and a low heated strip along the north wall">`
+      + `<rect x="-17" y="-43" width="134" height="55" fill="#ECE8DC"/>`
+      + `<path d="M${pt(0, 0)}L${pt(0, E)}L${pt(W / 2, ridge)}L${pt(W, E)}L${pt(W, 0)}Z" fill="#F5F2EA"/>`
+      + `<rect x="${wall}" y="${-HB.stripH - 0.67}" width="${S}" height="${HB.stripH + 0.67}" fill="#D6CFBA"/>`
+      + `<path d="M${wall} 0V${-HB.stripH - 0.67}H${W}M${wall} ${-HB.stripH}H${W}" stroke="${INK}" stroke-width=".4" fill="none"/>`
+      + `<path d="M${frame.map(([y, z]) => pt(y, z)).join('L')}Z" fill="${STEEL}" opacity=".88"/>`
+      + `<path d="M${pt(0, 0)}L${pt(0, E)}L${pt(W / 2, ridge)}L${pt(W, E)}L${pt(W, 0)}" stroke="${INK}" stroke-width=".7" stroke-linejoin="round" fill="none"/>`
+      + `<rect x="-12" y="0" width="124" height="4" fill="#DDD8CA"/><rect x="0" y="0" width="${W}" height=".7" fill="#B9B6AE"/>`
+      + `<path d="M-12 0H112" stroke="${INK}" stroke-width=".5"/>`
+      // the court: turf, glass back walls with mesh above, net
+      + `<rect x="${c0}" y="-.45" width="66" height=".45" fill="${COURT}"/>`
+      + [c0, c1].map(y => `<path d="M${pt(y, 0)}V-9.84" stroke="#6FA8D8" stroke-width=".7"/><path d="M${pt(y, 9.84)}V-13.12" stroke="${INK}" stroke-width=".45" stroke-dasharray=".8 .6"/>`).join('')
+      + `<path d="M${pt(net, 0)}V-2.9" stroke="${INK}" stroke-width=".45"/>`
+      // clear-height requirement
+      + `<path d="M${pt(c0, 20)}H${c1}" stroke="${COURT}" stroke-width=".4" stroke-dasharray="2 1.4" fill="none"/>`
+      + `<path d="M${pt(18, 26.25)}H${c1}" stroke="${COURT}" stroke-width=".4" stroke-dasharray="2 1.4" fill="none"/>`
+      + label(c1 + 1.2, -19.3, '20′ MIN.', { size: 2.3, fill: COURT, spacing: 0.3, anchor: 'start', bold: true })
+      + label(c1 + 1.2, -24.3, '26′-3″', { size: 2.3, fill: COURT, spacing: 0.3, anchor: 'start', bold: true })
+      + up(c0 + 3.5, 0, under(c0), ftIn(under(c0))) + up(net, 0, under(net), ftIn(under(net)), 1)
+      + up(-6, 0, E, '26′-0″ eave') + up(W + 6, 0, ridge, ftIn(ridge) + ' ridge', 1)
+      + `<path d="M${W / 2} ${-ridge}H${W + 7.1}" stroke="${MUTED}" stroke-width=".28" stroke-dasharray=".8 .8"/>`
+      + `<path d="M22 ${-roofZ(22) - 2.2}h6v-1z" fill="none" stroke="${INK}" stroke-width=".3"/>` + label(25, -roofZ(22) - 4.4, '2 : 12', { size: 2.3, fill: INK, spacing: 0.2 })
+      + label(22, -3.4, 'COURT', { size: 2.4, fill: INK, spacing: 0.8 })
+      + label(95, -15.4, 'FRONT STRIP', { size: 2.1, fill: INK, spacing: 0.4, anchor: 'end' })
+      + label(95, -12.5, 'HEATED, 10′ CEILING', { size: 1.7, spacing: 0.2, anchor: 'end' })
+      + person(c1 + 4) + person(wall + 7)
+      + [[0, c0, '5′'], [c0, c1, '66′ court'], [c1, wall, '11′'], [wall, W, '18′']].map(([a, b, t]) => dimH(a, b, 6.4, t)).join('')
+      + dimH(0, W, 10.6, '100′-0″ clear span, no columns inside')
+      + label(-15, -36, 'SOUTH', { size: 2.2, spacing: 0.8, anchor: 'start' }) + label(115, -36, 'NORTH · ENTRANCE SIDE', { size: 2.2, spacing: 0.8, anchor: 'end' })
+      + `</svg>`;
+  }
+
+  const DRAWINGS = { 'hall-plan': hallPlan, 'hall-section': hallSection };
+  document.querySelectorAll('[data-draw]').forEach(el => el.insertAdjacentHTML('afterbegin', DRAWINGS[el.dataset.draw]()));
+
+  // ── Deck
   const slides = Array.from(document.querySelectorAll('.slide'));
   const dotsEl = document.getElementById('dots');
   const curEl  = document.getElementById('cur');
@@ -619,7 +1481,6 @@
 
   totEl.textContent = N;
 
-  // Build dots
   slides.forEach((_, i) => {
     const d = document.createElement('div');
     d.className = 'dot' + (i === 0 ? ' on' : '');
@@ -658,7 +1519,72 @@
   if (document.fonts) document.fonts.ready.then(fit);
   fit();
 
+  // ── Enlarge a drawing
+  const lb = document.getElementById('lb');
+  const lbBody = lb.querySelector('.lb-body');
+  function openLb(sheet) {
+    const img = sheet.querySelector('img');
+    const svgs = Array.from(sheet.querySelectorAll(':scope > svg'));
+    const paired = 'toggle' in sheet.dataset;
+    closeLb();
+    lb.classList.toggle('has-seg', paired);
+    if (img) {
+      const big = new Image();
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      lbBody.appendChild(big);
+    }
+    lb.hidden = false;
+    if (img || !svgs.length) return;
+    // Size the drawing to fit, whatever its proportions
+    const [, , vw, vh] = svgs[0].getAttribute('viewBox').split(' ').map(Number);
+    const k = Math.min(lbBody.clientWidth / vw, lbBody.clientHeight / vh);
+    const fitTo = el => { el.style.width = vw * k + 'px'; el.style.height = vh * k + 'px'; return el; };
+    if (!paired) {
+      lbBody.appendChild(fitTo(svgs[0].cloneNode(true)));
+      return;
+    }
+    const stack = fitTo(document.createElement('div'));
+    stack.className = 'lb-stack';
+    svgs.forEach(svg => stack.appendChild(svg.cloneNode(true)));
+    lbBody.appendChild(stack);
+    const seg = document.createElement('div');
+    seg.className = 'seg lb-seg';
+    seg.innerHTML = Object.entries(SWITCH).map(([key, [text]]) => `<button type="button" class="seg-btn" data-show="${key}">${text}</button>`).join('');
+    const paint = which => {
+      stack.querySelectorAll('svg').forEach(svg => svg.classList.toggle('on', svg.dataset.view === which));
+      seg.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('on', b.dataset.show === which);
+        b.setAttribute('aria-pressed', b.dataset.show === which);
+      });
+    };
+    seg.addEventListener('click', e => {
+      e.stopPropagation();                               // the switch must not close the enlarged view
+      const b = e.target.closest('button');
+      if (b) { sheet.show(b.dataset.show); paint(b.dataset.show); }
+    });
+    lb.appendChild(seg);
+    paint(sheet.dataset.toggle);
+  }
+  function closeLb() {
+    lb.hidden = true;
+    lbBody.replaceChildren();
+    lb.querySelector('.lb-seg')?.remove();
+    lb.classList.remove('has-seg');
+  }
+  document.querySelectorAll('.sheet[data-zoom]').forEach(sheet => {
+    sheet.addEventListener('click', () => openLb(sheet));
+    sheet.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.stopPropagation(); openLb(sheet); }
+    });
+  });
+  lb.addEventListener('click', closeLb);
+
   document.addEventListener('keydown', e => {
+    if (!lb.hidden) {
+      if (e.key === 'Escape') closeLb();
+      return;
+    }
     if (flow.matches) return;
     if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) go(cur + 1);
     if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) go(cur - 1);
@@ -668,7 +1594,7 @@
   let tx = null;
   document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
   document.addEventListener('touchend', e => {
-    if (tx === null || flow.matches) { tx = null; return; }
+    if (tx === null || flow.matches || !lb.hidden) { tx = null; return; }
     const d = tx - e.changedTouches[0].clientX;
     if (Math.abs(d) > 44) go(cur + (d > 0 ? 1 : -1));
     tx = null;
