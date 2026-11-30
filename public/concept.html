@@ -24,6 +24,7 @@
       --gold-bg:     rgba(200,169,110,0.12);
       --gold-border: rgba(200,169,110,0.28);
       --mono:        'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      --vw: 1vw; --vh: 1vh;   /* 1% of the window, or of the page when the deck is laid out for printing */
       --check:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23c8a96e' stroke-width='2'%3E%3Cpolyline points='1.5,5 4,7.5 8.5,2.5'/%3E%3C/svg%3E");
     }
 
@@ -81,6 +82,20 @@
       pointer-events: none;
     }
 
+    .print-btn {
+      position: fixed; top: 19px; right: 104px; z-index: 200;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 10px; font-weight: 600; line-height: 1;
+      letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+      color: var(--cream-60); background: var(--cream-06);
+      border: 1px solid var(--cream-12); border-radius: 999px;
+      padding: 9px 14px; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .print-btn:hover { color: var(--cream); background: var(--cream-12); border-color: var(--cream-30); }
+    .print-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+    .print-btn svg { width: 13px; height: 13px; }
+
     /* ─── NAV ────────────────────────────────────────── */
     .nav {
       position: fixed; bottom: 36px; left: 50%;
@@ -115,22 +130,22 @@
     }
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(52px, 9vw, 108px);
+      font-size: clamp(52px, calc(9 * var(--vw)), 108px);
       font-weight: 900; line-height: 0.93; color: var(--cream);
       margin-bottom: 28px;
     }
     h2 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(32px, 4.5vw, 60px);
+      font-size: clamp(32px, calc(4.5 * var(--vw)), 60px);
       font-weight: 700; line-height: 1.1; color: var(--cream);
       margin-bottom: 20px;
     }
-    h2.h2s { font-size: clamp(25px, 3vw, 40px); line-height: 1.14; margin-bottom: 16px; }
+    h2.h2s { font-size: clamp(25px, calc(3 * var(--vw)), 40px); line-height: 1.14; margin-bottom: 16px; }
     .rule { width: 44px; height: 2px; background: var(--gold); margin-bottom: 28px; }
     .rule-c { margin-left: auto; margin-right: auto; }
     .h2s + .rule { margin-bottom: 20px; }
     p.lead {
-      font-size: clamp(14px, 1.4vw, 17px);
+      font-size: clamp(14px, calc(1.4 * var(--vw)), 17px);
       line-height: 1.72; color: var(--cream-60);
     }
     .note {
@@ -178,11 +193,11 @@
     }
     .card-val {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 3vw, 38px);
+      font-size: clamp(28px, calc(3 * var(--vw)), 38px);
       font-weight: 700; color: var(--cream);
       line-height: 1; margin-bottom: 7px;
     }
-    .card-val.sm { font-size: clamp(19px, 2vw, 24px); line-height: 1.25; }
+    .card-val.sm { font-size: clamp(19px, calc(2 * var(--vw)), 24px); line-height: 1.25; }
     .card-val sup { font-size: 0.55em; color: var(--gold); vertical-align: top; margin-top: 4px; }
     .card-sub { font-size: 12px; line-height: 1.5; color: var(--cream-60); }
 
@@ -192,7 +207,7 @@
       display: flex; align-items: flex-start; gap: 11px;
       padding: 11px 0;
       border-bottom: 1px solid var(--cream-06);
-      font-size: clamp(13px, 1.2vw, 15px);
+      font-size: clamp(13px, calc(1.2 * var(--vw)), 15px);
       color: var(--cream-60); line-height: 1.5;
     }
     .checks li:last-child { border-bottom: none; }
@@ -223,11 +238,11 @@
     }
     .ttitle {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(15px, 1.6vw, 20px);
+      font-size: clamp(15px, calc(1.6 * var(--vw)), 20px);
       font-weight: 700; color: var(--cream); margin-bottom: 9px;
     }
     .tdesc {
-      font-size: clamp(12px, 1.1vw, 14px);
+      font-size: clamp(12px, calc(1.1 * var(--vw)), 14px);
       color: var(--cream-60); line-height: 1.6;
     }
 
@@ -240,7 +255,7 @@
     }
     .stat-v {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 4.5vw, 56px);
+      font-size: clamp(36px, calc(4.5 * var(--vw)), 56px);
       font-weight: 700; color: var(--cream); line-height: 1;
       margin: auto 0; white-space: nowrap;
     }
@@ -270,13 +285,13 @@
       letter-spacing: 0.22em; text-transform: uppercase;
       color: var(--gold);
     }
-    .cg-val { font-size: clamp(14px, 1.3vw, 16px); color: var(--cream-60); }
+    .cg-val { font-size: clamp(14px, calc(1.3 * var(--vw)), 16px); color: var(--cream-60); }
 
     /* ─── FACT + DATA TABLES ─────────────────────────── */
     .facts { width: 100%; border-collapse: collapse; }
     .facts td {
       padding: 10px 0; border-bottom: 1px solid var(--cream-12);
-      font-size: clamp(12.5px, 1.12vw, 14.5px); line-height: 1.5;
+      font-size: clamp(12.5px, calc(1.12 * var(--vw)), 14.5px); line-height: 1.5;
       vertical-align: top; color: var(--cream);
     }
     .facts tr:last-child td { border-bottom: none; }
@@ -286,7 +301,7 @@
       color: var(--gold); white-space: nowrap; padding-right: 22px; width: 1%;
     }
     .facts.small td { padding-top: 7px; padding-bottom: 7px; }
-    .facts.small td:last-child { font-size: clamp(12px, 1.02vw, 13.5px); }
+    .facts.small td:last-child { font-size: clamp(12px, calc(1.02 * var(--vw)), 13.5px); }
     .facts.small td:first-child { line-height: 1.95; }
 
     .dtable { width: 100%; border-collapse: collapse; margin-top: 6px; }
@@ -297,7 +312,7 @@
     }
     .dtable td {
       padding: 11px 18px 11px 0; border-bottom: 1px solid var(--cream-06);
-      font-size: clamp(12.5px, 1.1vw, 14.5px); line-height: 1.5;
+      font-size: clamp(12.5px, calc(1.1 * var(--vw)), 14.5px); line-height: 1.5;
       color: var(--cream-60); vertical-align: top;
     }
     .dtable td:first-child {
@@ -348,12 +363,12 @@
     }
     .sheet-tag { left: 10px; }
     .sheet-zoom { right: 10px; }
-    .sheet.map  { width: min(100%, calc(min(70vh, 640px) * 1.405)); aspect-ratio: 2800 / 1992; }
-    .sheet.plan { width: min(100%, calc(min(70vh, 640px) * 0.865)); aspect-ratio: 372 / 430; }
+    .sheet.map  { width: min(100%, calc(min(calc(70 * var(--vh)), 640px) * 1.405)); aspect-ratio: 2800 / 1992; }
+    .sheet.plan { width: min(100%, calc(min(calc(70 * var(--vh)), 640px) * 0.865)); aspect-ratio: 372 / 430; }
     .sheet.draw { width: 100%; aspect-ratio: 4 / 3; }
-    .sheet.draw.section { width: min(100%, calc(min(40vh, 370px) * 2.436)); aspect-ratio: 134 / 55; margin: 0 auto; }
+    .sheet.draw.section { width: min(100%, calc(min(calc(40 * var(--vh)), 370px) * 2.436)); aspect-ratio: 134 / 55; margin: 0 auto; }
     /* Two drawings in one frame, swapped by the switch beside them */
-    .sheet.cmp { width: min(100%, calc(min(66vh, 600px) * 1.228)); aspect-ratio: 528 / 430; background: #fff; }
+    .sheet.cmp { width: min(100%, calc(min(calc(66 * var(--vh)), 600px) * 1.228)); aspect-ratio: 528 / 430; background: #fff; }
     .sheet.cmp > svg, .lb-stack > svg { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; }
     .sheet.cmp > svg.on, .lb-stack > svg.on { opacity: 1; }
     .seg {
@@ -376,7 +391,7 @@
       .sheet.cmp > svg, .lb-stack > svg, .swap > *, .seg-btn { transition: none; }
     }
     .sheet.plan.mini {
-      width: min(100%, calc(min(33vh, 290px) * 0.865));
+      width: min(100%, calc(min(calc(33 * var(--vh)), 290px) * 0.865));
       margin: 0 auto 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.25);
     }
 
@@ -385,14 +400,14 @@
     .figrow.planrow { grid-template-columns: minmax(0, 1fr) minmax(280px, 1.25fr); }
     .figrow.planrow > .sheet { justify-self: end; }
     .rail .badge { margin-bottom: 16px; }
-    .rail p.lead { font-size: clamp(13px, 1.2vw, 15px); line-height: 1.65; }
+    .rail p.lead { font-size: clamp(13px, calc(1.2 * var(--vw)), 15px); line-height: 1.65; }
 
     /* numbered callouts, matching the markers on the drawings */
     .keys { list-style: none; margin-top: 4px; }
     .keys li {
       display: grid; grid-template-columns: 24px 1fr; gap: 12px;
       padding: 9px 0; border-bottom: 1px solid var(--cream-06);
-      font-size: clamp(12.5px, 1.1vw, 14.5px); line-height: 1.5; color: var(--cream-60);
+      font-size: clamp(12.5px, calc(1.1 * var(--vw)), 14.5px); line-height: 1.5; color: var(--cream-60);
     }
     .keys li:last-child { border-bottom: none; }
     .keys b { color: var(--cream); font-weight: 600; }
@@ -454,6 +469,7 @@
         overflow: visible;
       }
       .wordmark { position: absolute; top: 24px; left: 24px; }
+      .print-btn { position: absolute; top: 15px; right: 24px; }
       .counter, .nav { display: none; }
       .two-col   { grid-template-columns: 1fr; gap: 24px; }
       .three-col { grid-template-columns: 1fr; gap: 12px; }
@@ -471,12 +487,64 @@
       .dtable    { display: block; overflow-x: auto; }
       .facts td:first-child, .dtable td:first-child { white-space: normal; }
     }
+
+    /* ─── PRINT / PDF: ONE SLIDE PER 13.33 × 7.5 IN PAGE ─ */
+    @page { size: 1280px 720px; margin: 0; }
+    html.print { --vw: 12.8px; --vh: 7.2px; }
+    html.print, html.print body { height: auto; overflow: visible; background: #0e1b14; }
+    html.print body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html.print .wordmark, html.print .counter, html.print .nav, html.print .lightbox,
+    html.print .print-btn, html.print .sheet-zoom { display: none !important; }
+    html.print .deck { width: 1280px; height: auto; margin: 0 auto; counter-reset: page; }
+    html.print .slide {
+      position: relative; inset: auto; width: 1280px; height: 720px; min-height: 0;
+      padding: 64px 72px 44px; opacity: 1; pointer-events: auto; transition: none; overflow: hidden;
+      counter-increment: page; break-after: page; break-inside: avoid;
+    }
+    html.print .slide:last-child { break-after: auto; }
+    html.print .slide::before, html.print .slide::after { position: absolute; color: var(--cream-30); }
+    html.print .slide::before {
+      content: "Maine Padel Club"; top: 28px; left: 40px;
+      font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    }
+    html.print .slide::after {
+      content: counter(page) " / " var(--total, ""); top: 30px; right: 40px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    }
+    html.print .sheet[data-zoom] { cursor: default; }
+    /* the old plan and the new one print side by side, each over its own notes */
+    html.print .pair { grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: start; }
+    html.print .pair > .sheet, html.print .pair > .rail, html.print .pair .swap, html.print .pair .seg { display: contents; }
+    html.print .pair .eyebrow { grid-area: 1 / 1 / 2 / 3; }
+    html.print .pair h2 { grid-area: 2 / 1 / 3 / 3; }
+    html.print .pair .rule { grid-area: 3 / 1 / 4 / 3; }
+    html.print .pair .seg-btn { grid-row: 4; justify-self: start; padding: 0 0 10px; background: none; color: var(--gold); cursor: default; }
+    html.print .pair > .sheet > svg {
+      grid-row: 5; position: static; opacity: 1; width: 100%; height: auto;
+      aspect-ratio: 528 / 430; background: #fff; border-radius: 10px;
+    }
+    html.print .pair [data-for] {
+      grid-row: 6; opacity: 1; visibility: visible; margin-top: 8px;
+      display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: start;
+    }
+    html.print .pair [data-for] li { border-bottom: none; }
+    html.print .pair [data-show="old"], html.print .pair svg[data-view="old"], html.print .pair [data-for="old"] { grid-column: 1; }
+    html.print .pair [data-show="new"], html.print .pair svg[data-view="new"], html.print .pair [data-for="new"] { grid-column: 2; }
+    html.print .pair .note, html.print .pair .sheet-tag { display: none; }
+    @media screen {
+      html.print .deck { padding: 20px 0 4px; }
+      html.print .slide { margin: 0 auto 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+    }
   </style>
 </head>
 <body>
 
 <div class="wordmark">Maine Padel Club</div>
 <div class="counter"><span id="cur">1</span>&thinsp;/&thinsp;<span id="tot"></span></div>
+<button type="button" class="print-btn" id="btn-print" aria-label="Print the whole presentation, or save it as a PDF">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5h-1A1.5 1.5 0 0 1 2 10V7.5A1.5 1.5 0 0 1 3.5 6h9A1.5 1.5 0 0 1 14 7.5V10a1.5 1.5 0 0 1-1.5 1.5h-1M4.5 9.5h7v4h-7z"/></svg>
+  Print PDF
+</button>
 
 <div class="deck" id="deck">
 
@@ -500,7 +568,7 @@
           <div class="stat-l">Courts at full build</div>
         </div>
         <div class="stat">
-          <div class="stat-v" style="font-size:clamp(22px,2.6vw,34px);line-height:1.15;">April 1<br>2027</div>
+          <div class="stat-v" style="font-size:clamp(22px,calc(2.6 * var(--vw)),34px);line-height:1.15;">April 1<br>2027</div>
           <div class="stat-l">Phase 1 Target</div>
         </div>
       </div>
@@ -530,7 +598,7 @@
           <tr><td>Site</td><td>Unit 3, Portland Technology Park, Technology Park Drive, Portland, ME 04101</td></tr>
           <tr><td>Parcel</td><td>1.66± acres</td></tr>
           <tr><td>Zoning</td><td>I-M, Moderate-Impact Industrial</td></tr>
-          <tr><td>Proposed use</td><td>Padel club: outdoor and indoor courts with a bar, and later a restaurant</td></tr>
+          <tr><td>Proposed use</td><td>Padel club: outdoor and indoor courts with a cafe, and later a restaurant</td></tr>
           <tr><td>Courts</td><td>One temporary court, then three covered courts, then a covered outdoor show court</td></tr>
           <tr><td>Parking</td><td>About 40 stalls, built with Phase 2</td></tr>
           <tr><td>First step</td><td>Phase 1 planned for April 1, 2027</td></tr>
@@ -653,7 +721,7 @@
           <h2 class="h2s">Unit 3 at full build</h2>
           <div class="rule"></div>
           <ul class="keys">
-            <li><span class="key-n">1</span><span><b>Court hall.</b> Three covered courts under one clear-span roof, with the entrance, bar and locker rooms along the north side.</span></li>
+            <li><span class="key-n">1</span><span><b>Court hall.</b> Three covered courts under one clear-span roof, with the entrance, cafe and locker rooms along the north side.</span></li>
             <li><span class="key-n">2</span><span><b>Build-out and terrace.</b> About 50′ added behind the hall for the restaurant and lounge.</span></li>
             <li><span class="key-n">3</span><span><b>Covered show court</b> with spectator seating.</span></li>
             <li><span class="key-n">4</span><span><b>Parking court.</b> About 40 stalls on a drive that enters where the park's plan has its driveway.</span></li>
@@ -680,7 +748,7 @@
   <!-- ── 07 PARK PLAN AND PROPOSAL ──────────────────── -->
   <div class="slide bg-c">
     <div class="wrap wide">
-      <div class="figrow maprow">
+      <div class="figrow maprow pair">
         <div class="sheet cmp" data-toggle data-zoom role="button" tabindex="0" aria-label="Enlarge the drawing">
           <span class="sheet-tag" data-tag>Park site plan · 2018</span>
           <span class="sheet-zoom">Click to enlarge</span>
@@ -733,7 +801,7 @@
           <div class="sheet plan mini" data-plan="2"></div>
           <div class="tyear">Phase 2 · Following Phase 1</div>
           <div class="ttitle">Core Facility</div>
-          <div class="tdesc">A pre-engineered steel building with three covered courts, a bar and front desk, and locker rooms.</div>
+          <div class="tdesc">A pre-engineered steel building with three covered courts, a cafe and front desk, and locker rooms.</div>
         </div>
         <div class="tphase">
           <div class="sheet plan mini" data-plan="3"></div>
@@ -830,9 +898,8 @@
           <div class="rule"></div>
           <p class="lead" style="margin-bottom:14px;">
             A pre-engineered steel building with three covered courts under one
-            clear-span roof. The entrance, a coffee and drinks bar that doubles as
-            the front desk, and the locker rooms run along its north side, facing
-            the parking court.
+            clear-span roof. The entrance, a cafe that doubles as the front desk,
+            and the locker rooms run along its north side, facing the parking court.
           </p>
           <p class="lead">
             Phase 2 is deliberately lean. The court hall starts unheated and
@@ -841,7 +908,7 @@
           </p>
           <ul class="checks tight">
             <li>Three covered courts</li>
-            <li>Bar and front desk at the entrance</li>
+            <li>Cafe and front desk at the entrance</li>
             <li>Men's and women's locker rooms with bathrooms</li>
           </ul>
         </div>
@@ -865,7 +932,7 @@
           <h2 class="h2s">The court hall and parking court</h2>
           <ul class="keys">
             <li><span class="key-n">1</span><span><b>Court hall.</b> Three covered courts, each 33′ × 66′, with 9′ aisles between them and no columns in the hall.</span></li>
-            <li><span class="key-n">2</span><span><b>Front strip.</b> Entrance in the center of the north wall, with the bar and front desk to the west and the locker rooms and bathrooms to the east.</span></li>
+            <li><span class="key-n">2</span><span><b>Front strip.</b> Entrance in the center of the north wall, with the cafe and front desk to the west and the locker rooms and bathrooms to the east.</span></li>
             <li><span class="key-n">3</span><span><b>Parking court.</b> About 40 stalls on both sides of a 24′ drive aisle, with two accessible stalls and bicycle parking beside the entrance.</span></li>
             <li><span class="key-n">4</span><span><b>Site entrance</b> from Technology Park Drive, where the park's plan has its driveway.</span></li>
           </ul>
@@ -903,8 +970,8 @@
         </table>
         <table class="facts small">
           <tr><td>Envelope</td><td>Metal wall and roof panels. The hall starts unheated and uninsulated, and is framed to take insulation and heating later</td></tr>
-          <tr><td>Front strip</td><td>18′ deep along the north wall, insulated and heated: bar and front desk, lounge, locker rooms with bathrooms</td></tr>
-          <tr><td>Openings</td><td>Glazed entrance and bar windows on the north side, an overhead door on the west side, and five exit doors</td></tr>
+          <tr><td>Front strip</td><td>18′ deep along the north wall, insulated and heated: cafe and front desk, lounge, locker rooms with bathrooms</td></tr>
+          <tr><td>Openings</td><td>Glazed entrance and cafe windows on the north side, an overhead door on the west side, and five exit doors</td></tr>
         </table>
       </div>
       <p class="note">
@@ -963,7 +1030,7 @@
         <tbody>
           <tr><td>Courts</td><td>One temporary outdoor court</td><td>Three covered courts</td><td>One covered outdoor show court</td></tr>
           <tr><td>Building</td><td>None. The court stands on pedestals under a canopy</td><td>Pre-engineered steel court hall of about 12,800 sf, about 34′ high</td><td>Rear build-out of about 5,000 sf, for about 17,800 sf in all</td></tr>
-          <tr><td>Inside</td><td>—</td><td>Bar and front desk, men's and women's locker rooms with bathrooms</td><td>Restaurant, lounge and terrace</td></tr>
+          <tr><td>Inside</td><td>—</td><td>Cafe and front desk, men's and women's locker rooms with bathrooms</td><td>Restaurant, lounge and terrace</td></tr>
           <tr><td>Parking</td><td>To be confirmed</td><td>About 40 stalls on a 24′ drive aisle</td><td>No change</td></tr>
           <tr><td>Timing</td><td>April 1, 2027</td><td>Following Phase 1</td><td>Following Phase 2</td></tr>
         </tbody>
@@ -1002,7 +1069,7 @@
         <div>
           <div class="subhead" style="margin-top:0;">Items to confirm</div>
           <ul class="keys">
-            <li><span class="key-n">1</span><span>Food and beverage as accessory uses: the bar in Phase 2, then the restaurant and lounge in Phase 3</span></li>
+            <li><span class="key-n">1</span><span>Food and beverage as accessory uses: the cafe in Phase 2, then the restaurant and lounge in Phase 3</span></li>
             <li><span class="key-n">2</span><span>Spectator seating at the outdoor show court</span></li>
             <li><span class="key-n">3</span><span>The review path for each phase, including the temporary Phase 1 court, and whether to file one phased site plan</span></li>
             <li><span class="key-n">4</span><span>Parking in front of the building, given the easement and the shape of the lot</span></li>
@@ -1236,7 +1303,7 @@
       if (built && !base) {
         notes += COURTS.map((c, i) =>
           label(c.x + 16.5, c.y + 44, 'COURT 0' + (i + 1), { rotate: -90, size: 5, fill: phase === 2 ? '#fff' : 'rgba(255,255,255,.7)', spacing: 1.1, bold: true })).join('');
-        notes += label(HALL.x + 29, HALL.y + 11, 'BAR', { size: 5, fill: INK, spacing: 1.2 });
+        notes += label(HALL.x + 29, HALL.y + 11, 'CAFE', { size: 5, fill: INK, spacing: 1.2 });
         notes += label(HALL.x + 100, HALL.y + 11, 'LOCKERS', { size: 5, fill: INK, spacing: 1.2 });
         notes += label(BIKES.x - 2, BIKES.y + 5.2, 'BIKES', { size: 4.4, anchor: 'end', spacing: 0.8 });
       }
@@ -1379,7 +1446,7 @@
     const room = (x, y, t, o = {}) => label(x, y, t, { size: 2.2, fill: INK, spacing: 0.25, ...o });
 
     return `<svg viewBox="-27 -21 180 135" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono',ui-monospace,monospace" role="img"`
-      + ` aria-label="Floor plan of the court hall: three padel courts side by side, with a bar, entrance and locker rooms along the north wall">`
+      + ` aria-label="Floor plan of the court hall: three padel courts side by side, with a cafe, entrance and locker rooms along the north wall">`
       + `<rect x="-27" y="-21" width="180" height="135" fill="#ECE8DC"/>`
       + `<rect x="-27" y="-8" width="160.3" height="8" fill="#F5F2EA" stroke="${LINE}" stroke-width=".3"/>`
       + `<rect x="56" y="-5" width="16" height="5" fill="none" stroke="${INK}" stroke-width=".3" stroke-dasharray="1.2 .8"/>`
@@ -1396,13 +1463,13 @@
       + [0, 1, 2].map(i => label(cx(i) + 16.5, top + 5.2, 'COURT ' + (i + 1), { size: 3.4, fill: '#fff', spacing: 0.8, bold: true })
           + label(cx(i) + 16.5, top + 8.7, '33′ × 66′', { size: 2.3, fill: 'rgba(255,255,255,.85)', spacing: 0.3 })).join('')
       + label(64, S + 6.6, 'CONCOURSE', { size: 2.6, fill: INK, spacing: 1.4 })
-      + room(5, 12, 'STORE', { rotate: -90 }) + room(23, 7.5, 'LOUNGE') + room(45, 5.3, 'BAR + FRONT DESK', { size: 1.9 })
+      + room(5, 12, 'STORE', { rotate: -90 }) + room(23, 7.5, 'LOUNGE') + room(45, 5.3, 'CAFE + FRONT DESK', { size: 1.9 })
       + room(64.5, 8, 'ENTRY') + room(81.5, 15.5, 'WOMEN') + room(93, 8, 'WC') + room(107.5, 15.5, 'MEN') + room(117, 8, 'WC')
       + room(125.6, 9, 'UTILITY', { rotate: -90, size: 1.9 })
       // openings
       + label(64, -10.4, 'ENTRANCE · 12′ STOREFRONT UNDER A CANOPY', { size: 2.2, fill: INK, spacing: 0.3 })
       + label(-14, -3, 'WALK · 8′', { size: 2, spacing: 0.4 }) + label(118, -10.4, 'PARKING COURT', { size: 2, spacing: 0.6 })
-      + label(29, -1.6, 'BAR WINDOWS · 42′', { size: 2.2, spacing: 0.3 })
+      + label(29, -1.6, 'CAFE WINDOWS · 42′', { size: 2.2, spacing: 0.3 })
       + label(-1.6, W - 76.5, 'OVERHEAD DOOR 10′ × 12′', { size: 2.1, spacing: 0.25, rotate: -90 })
       + [[43, W + 3.2], [85, W + 3.2]].map(([x, y]) => label(x, y, 'EXIT', { size: 2, spacing: 0.4 })).join('')
       + label(-1.6, W - 3, 'EXIT', { size: 2, spacing: 0.4, rotate: -90 })
@@ -1472,6 +1539,7 @@
   document.querySelectorAll('[data-draw]').forEach(el => el.insertAdjacentHTML('afterbegin', DRAWINGS[el.dataset.draw]()));
 
   // ── Deck
+  const root = document.documentElement;
   const slides = Array.from(document.querySelectorAll('.slide'));
   const dotsEl = document.getElementById('dots');
   const curEl  = document.getElementById('cur');
@@ -1505,10 +1573,11 @@
 
   // Scale down any slide whose content is taller than the space between header and nav
   function fit() {
+    const paged = root.classList.contains('print');
     slides.forEach(s => {
       const w = s.querySelector('.wrap');
       w.style.transform = '';
-      if (flow.matches) return;
+      if (flow.matches && !paged) return;
       const cs = getComputedStyle(s);
       const room = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       if (w.offsetHeight > room) w.style.transform = 'scale(' + room / w.offsetHeight + ')';
@@ -1518,6 +1587,24 @@
   window.addEventListener('load', fit);
   if (document.fonts) document.fonts.ready.then(fit);
   fit();
+
+  // ── Print / PDF. Every slide becomes one page, in the desktop layout whatever the window size.
+  //    /concept?print opens the deck already laid out that way.
+  root.style.setProperty('--total', '"' + N + '"');
+  const flowRule = Array.from(document.styleSheets).flatMap(sheet => {
+    try { return Array.from(sheet.cssRules); } catch (e) { return []; }      // the web-font sheet is cross-origin
+  }).find(rule => rule.media && rule.media.mediaText.includes('max-width: 760px'));
+  const flowText = flowRule ? flowRule.media.mediaText : '';
+  const keepPaged = new URLSearchParams(location.search).has('print');
+  function printMode(on) {
+    root.classList.toggle('print', on);
+    if (flowRule) flowRule.media.mediaText = on ? 'not all' : flowText;
+    fit();
+  }
+  window.addEventListener('beforeprint', () => printMode(true));
+  window.addEventListener('afterprint', () => { if (!keepPaged) printMode(false); });
+  document.getElementById('btn-print').addEventListener('click', () => { printMode(true); window.print(); });
+  if (keepPaged) printMode(true);
 
   // ── Enlarge a drawing
   const lb = document.getElementById('lb');
