@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+// Deliberately not disallowed in robots.txt: crawlers must fetch these pages to see the noindex.
+const privatePages = ["/concept", "/concept.html", "/business-plan", "/business-plan.html"];
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return privatePages.map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }));
+  },
   async rewrites() {
     return [
       {
